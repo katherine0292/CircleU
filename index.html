@@ -711,6 +711,37 @@ html.zh .slide h3{font-weight:400}
   .mask>span,.rv{transform:none!important;opacity:1!important}
   .bar .tk i{transform:none}
 }
+
+/* ===== overview layer (added) ===== */
+.vseg{display:inline-flex;border:1px solid var(--line-2);border-radius:99px;padding:3px}
+.vseg button{padding:5px 12px;border-radius:99px;font-size:12.5px;color:var(--ink-2);white-space:nowrap;cursor:pointer;border:0;background:none;font-family:inherit}
+.vseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+html[lang="en"] .gl-zh{display:none!important}html:not([lang="en"]) .gl-en{display:none!important}
+html.view-concise section.ch:not(#c-overview):not(#c-glance){display:none}
+html.view-concise .rail,html.view-concise .menu-btn,html.view-concise .chip-now{display:none}
+#c-glance{padding-block:clamp(36px,4.5vw,64px)}
+.gl-head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.gl-head h2{margin:0;font-size:clamp(26px,3.3vw,44px);line-height:1.1;letter-spacing:-.03em;font-weight:600;max-width:24ch}
+.gl-nums{display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap}.gl-nums div b{display:block;font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.04em;font-weight:500;color:var(--acc-ink)}.gl-nums div span{display:block;font-size:13px;color:var(--ink-2);margin-top:6px;max-width:16ch}
+.gl-rows{border-top:1px solid var(--line-2)}
+.gl-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:20px 0;border-bottom:1px solid var(--line-2)}
+.gl-row>h3{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-ink);font-weight:600;padding-top:3px}
+.gl-row p{margin:0;font-size:clamp(15px,1.15vw,17px);line-height:1.55;max-width:74ch}
+.gl-row ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;max-width:74ch;counter-reset:gl}
+.gl-row ol li{position:relative;padding-left:34px;font-size:clamp(15px,1.15vw,17px);line-height:1.55;counter-increment:gl}
+.gl-row ol li::before{content:counter(gl);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--acc-soft);color:var(--acc-ink);font-size:12px;font-weight:600;display:grid;place-items:center}
+.gl-row ol li b{font-weight:600}
+.gl-shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px;margin:0 calc(-1 * max(18px,(100vw - 1180px)/2));padding-inline:max(18px,calc((100vw - 1180px)/2));overscroll-behavior-x:contain}
+.gl-shot{flex:none;scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;cursor:zoom-in;color:inherit;font:inherit}
+.gl-shot img{display:block;height:clamp(340px,56vh,520px);width:auto;border-radius:14px;box-shadow:0 16px 34px -22px rgba(0,0,0,.5);background:#eee}
+.gl-shots.wide .gl-shot img{height:clamp(190px,30vh,290px)}
+.gl-shots.wide .gl-shot small{max-width:420px}
+.gl-shot small{display:block;margin-top:9px;font-size:12px;color:var(--ink-2);max-width:230px}
+.gl-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.gl-act a,.gl-act button{font:500 14px var(--f);text-decoration:none;padding:11px 20px;border-radius:99px;border:1px solid var(--ink);color:var(--ink);background:none;cursor:pointer}.gl-act .p{background:var(--ink);color:var(--paper)}
+.gl-lb{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(15,13,10,.92);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.gl-lb.open{opacity:1;visibility:visible;transition:opacity .3s}
+.gl-lb img{max-width:min(92vw,1000px);max-height:82vh;border-radius:12px}.gl-lb p{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;color:#ddd;font-size:12px;margin:0}
+.gl-lb button{position:absolute;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.3);color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px}.gl-lb .x{top:calc(16px + env(safe-area-inset-top,0px));right:16px}.gl-lb .n{top:50%;margin-top:-22px}.gl-lb .l{left:16px}.gl-lb .r{right:16px}
+@media(max-width:800px){.gl-shots.wide .gl-shot img{height:180px}.gl-row{grid-template-columns:1fr;gap:8px}.gl-shots{margin:0 -18px;padding-inline:18px}.gl-shot img{height:min(60vh,460px)}.gl-lb .n{top:auto;bottom:64px;margin:0}.vseg button{padding:5px 9px}}
 </style>
 </head><body>
 
@@ -719,7 +750,7 @@ html.zh .slide h3{font-weight:400}
     <a class="word" href="#" data-go="hero">CIRCLEU</a>
     <button class="menu-btn" id="menu-open" aria-haspopup="dialog"><i><b></b><b></b></i><span>Menu</span></button>
     <span class="sp"></span>
-    <div class="langs" role="group" aria-label="Language"><button id="l-zh" aria-pressed="true">中</button><button id="l-en" aria-pressed="false">EN</button></div>
+    <div class="vseg" id="viewseg" role="group" aria-label="View"><button type="button" data-v="concise" aria-pressed="true"><span class="gl-zh">精简</span><span class="gl-en">Concise</span></button><button type="button" data-v="full" aria-pressed="false"><span class="gl-zh">完整</span><span class="gl-en">Full</span></button></div><div class="langs" role="group" aria-label="Language"><button id="l-zh" aria-pressed="true">中</button><button id="l-en" aria-pressed="false">EN</button></div>
   </div>
   <span class="prog" id="prog"></span>
 </header>
@@ -756,6 +787,7 @@ html.zh .slide h3{font-weight:400}
     </div>
   </div>
 </section>
+<section class="ch" id="c-glance" data-nav="速览|At a glance"><div class="wrap"><div class="gl-head"><h2><span class="gl-zh">帮人把“知道想说什么、却不知道怎么说”的话说出口：AI 只建议，由用户决定。</span><span class="gl-en">Helping people say what they mean but cannot find the words for: AI suggests, the user decides.</span></h2><div class="gl-nums"><div><b>6→9/10</b><span><span class="gl-zh">复测任务完成率</span><span class="gl-en">task completion on retest</span></span></div><div><b>20 + 3</b><span><span class="gl-zh">份问卷 + 场深度访谈</span><span class="gl-en">surveys + in-depth interviews</span></span></div><div><b>339</b><span><span class="gl-zh">项自动化测试</span><span class="gl-en">automated tests</span></span></div></div></div><div class="gl-rows"><div class="gl-row"><h3><span class="gl-zh">问题</span><span class="gl-en">Problem</span></h3><div><p><span class="gl-zh">刚进入新团队、新岗位或新国家的人，常常知道想说什么，却不知道怎么说，主要是怕被评价；他们不熟悉不成文的规则，也没有人可以商量。</span><span class="gl-en">People new to a team, workplace or country often know what they mean but not how to say it, mostly out of fear of being judged. They do not know the unwritten rules and have no one to talk it through with.</span></p></div></div><div class="gl-row"><h3><span class="gl-zh">证据</span><span class="gl-en">Evidence</span></h3><div><p><span class="gl-zh">20 份问卷（18–25 岁）、3 场深度访谈（含国际学生）、桌面研究，以及对 Finch、Yoodli 的竞品分析：20 人中 13 人会在发送前反复改写消息；用户希望有一天不靠 App 也能应对。</span><span class="gl-en">20 surveys (ages 18–25), 3 in-depth interviews including international students, desk research and a review of Finch and Yoodli: 13 of 20 rewrite messages before sending, and users want to cope without the app one day.</span></p></div></div><div class="gl-row"><h3><span class="gl-zh">关键决策与取舍</span><span class="gl-en">Decisions and trade-offs</span></h3><div><ol><li><span class="gl-zh">砍掉社区、积分与等级、强制注册、云端 AI 和模拟对方回复，只保留一条流程：记录 → 反思 → 表达（按 P0/P1/P2 分级）。</span><span class="gl-en">Cut community, points and levels, required sign-up, cloud AI and simulated replies, keeping one flow: record → reflect → say it (prioritised P0, P1, P2).</span></li><li><span class="gl-zh">AI 从云端 Gemini 迁移到 Apple 端侧模型（工程由团队实现），并设本地模板降级和输入质量门控：日记很敏感，隐私和可用性优先于输出质量。</span><span class="gl-en">Moved the AI from cloud Gemini to Apple’s on-device model (engineering by the team) with local templates as a fallback and an input quality gate: journals are sensitive, so privacy and availability come before output quality.</span></li><li><span class="gl-zh">AI 只建议、不替用户决定：建议与用户原话分开并标明来源，改写需确认且可撤销；不猜测对方的意图，只给两种解读和“都不对”。</span><span class="gl-en">AI suggests, the user decides: suggestions sit apart from the user’s words with a source label, rewrites need a tap and can be undone, and the other person’s intent is never guessed, only two readings plus “Neither fits”.</span></li></ol></div></div><div class="gl-row"><h3><span class="gl-zh">验证</span><span class="gl-en">Validation</span></h3><div><p><span class="gl-zh">10 场可用性测试和 4 轮启发式评审；将反思卡片由 5 段精简为 3 段并加入“仅本机处理”提示后，复测任务完成率从 6/10 提升到 9/10。</span><span class="gl-en">10 usability tests and 4 heuristic reviews. After trimming the reflection card from 5 sections to 3 and adding an “on-device only” notice, task completion on retest rose from 6/10 to 9/10.</span></p></div></div><div class="gl-row"><h3><span class="gl-zh">成果</span><span class="gl-en">Result</span></h3><div><p><span class="gl-zh">TestFlight 内测：6 次安装、143 次会话；339 项自动化测试；建立了团队设计规范，我担任产品决策与设计评审 owner。</span><span class="gl-en">TestFlight: 6 installs and 143 sessions, with 339 automated tests. I built the team design system and owned product decisions and design reviews.</span></p></div></div><div class="gl-row"><h3><span class="gl-zh">边界与下一步</span><span class="gl-en">Limits and next step</span></h3><div><p><span class="gl-zh">内测规模很小，不能代表更大的人群；AI 不可用时由本地模板兜底，质量低于模型输出。</span><span class="gl-en">The beta is small and cannot stand for a larger population; when AI is unavailable, local templates keep the feature working at lower quality.</span></p></div></div><div class="gl-row"><h3><span class="gl-zh">产品界面</span><span class="gl-en">Product screens</span></h3><div class="gl-shots"><button type="button" class="gl-shot" data-glk="0"><img src="img/shot/04-write.jpg" alt="" loading="lazy"><small class="gl-zh">先写，无需注册</small><small class="gl-en">Write first, no sign-up</small></button><button type="button" class="gl-shot" data-glk="1"><img src="img/shot/07-reflection.jpg" alt="" loading="lazy"><small class="gl-zh">AI 反思，标明来源</small><small class="gl-en">AI reflection, source labelled</small></button><button type="button" class="gl-shot" data-glk="2"><img src="img/shot/10-talk-style.jpg" alt="" loading="lazy"><small class="gl-zh">选语气，切换表达</small><small class="gl-en">Pick a tone, switch style</small></button><button type="button" class="gl-shot" data-glk="3"><img src="img/shot/12-talk-readings.jpg" alt="" loading="lazy"><small class="gl-zh">两种解读，由用户选择</small><small class="gl-en">Two readings, the user chooses</small></button><button type="button" class="gl-shot" data-glk="4"><img src="img/shot/15-moment-timeline.jpg" alt="" loading="lazy"><small class="gl-zh">每件事一条时间线</small><small class="gl-en">One timeline per situation</small></button><button type="button" class="gl-shot" data-glk="5"><img src="img/shot/17-talk-home.jpg" alt="" loading="lazy"><small class="gl-zh">表达首页</small><small class="gl-en">Talk home</small></button></div></div></div><div class="gl-act"><button type="button" data-gl-full><span class="gl-zh">查看完整案例 ↓</span><span class="gl-en">View the full case ↓</span></button></div></div></section>
 
 <section class="ch alt" id="c-bg" data-lens="all" data-nav="nav.bg">
   <div class="wrap">
@@ -1465,4 +1497,25 @@ html.pdon:not(.editing),html.pdon:not(.editing) *{cursor:none!important}
 </script>
 
 
+<div class="gl-lb" id="gl-lb" role="dialog" aria-modal="true"><button type="button" class="x" data-n="0" aria-label="Close">✕</button><button type="button" class="n l" data-n="-1" aria-label="Previous">←</button><img id="gl-lbimg" alt=""><button type="button" class="n r" data-n="1" aria-label="Next">→</button><p id="gl-lbcap"></p></div>
+<script>
+(function(){
+  var KEY="cu-view",R=document.documentElement;
+  function get(){try{return localStorage.getItem(KEY)==="full"?"full":"concise"}catch(e){return"concise"}}
+  function set(v,save){R.classList.toggle("view-concise",v==="concise");Array.prototype.forEach.call(document.querySelectorAll("#viewseg button"),function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});if(save){try{localStorage.setItem(KEY,v)}catch(e){}}requestAnimationFrame(function(){dispatchEvent(new Event("resize"))})}
+  set(get(),false);
+  function reveal(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(el&&!el.offsetParent&&R.classList.contains("view-concise")){set("full",true);setTimeout(function(){el.scrollIntoView()},60)}}
+  addEventListener("hashchange",reveal);reveal();
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("#viewseg button");if(b){set(b.dataset.v,true);if(b.dataset.v==="concise")scrollTo(0,0);return}
+    if(e.target.closest("[data-gl-full]")){set("full",true);var s=document.getElementById("c-glance");var n=s&&s.nextElementSibling;if(n)setTimeout(function(){n.scrollIntoView({behavior:"smooth"})},80);return}
+    var sh=e.target.closest(".gl-shot");if(sh){list=Array.prototype.map.call(document.querySelectorAll(".gl-shot"),function(x){return{src:x.querySelector("img").currentSrc||x.querySelector("img").src,cap:(function(){var s=x.querySelectorAll("small");for(var i=0;i<s.length;i++){if(s[i].offsetParent)return s[i].textContent}return""})()}});k=+sh.dataset.glk;show();lb.classList.add("open");return}
+    var n=e.target.closest(".gl-lb [data-n]");if(n){var v=+n.dataset.n;if(v){k=(k+v+list.length)%list.length;show()}else lb.classList.remove("open");return}
+    if(e.target===lb)lb.classList.remove("open");
+  });
+  var lb=document.getElementById("gl-lb"),list=[],k=0;
+  function show(){var it=list[k];document.getElementById("gl-lbimg").src=it.src;document.getElementById("gl-lbcap").textContent=it.cap+"  ·  "+(k+1)+" / "+list.length}
+  addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")lb.classList.remove("open");else if(e.key==="ArrowRight"){k=(k+1)%list.length;show()}else if(e.key==="ArrowLeft"){k=(k-1+list.length)%list.length;show()}},true);
+})();
+</script>
 </body></html>
