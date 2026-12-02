@@ -4,7 +4,7 @@
 <meta name="description" content="CircleU: an iPhone app that helps people prepare for a hard conversation. Product, research, AI interaction and UI/UX case study.">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
 :root{
   --bg:#150E0A; --bg2:#1D1410; --panel:#271B15; --panel2:#2F2119;
@@ -12,7 +12,7 @@
   --cocoa:#6E4330; --cocoa2:#9A6446; --sage:#7FA880; --sage-d:#5F8460; --amber:#EBB879; --oat:#F2E8DB; --cream:#FFFBF5;
   --lk:#3A2619; --lk2:#7A6454; --lline:rgba(58,38,25,.14);
   --ok:#8CC08D; --mid:#E6B566; --bad:#E58B79;
-  --f:"Inter Tight","Noto Sans SC",-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  --f:"Carlito","Calibri","Noto Sans SC",-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;--serif:"Carlito","Calibri","Noto Sans SC","PingFang SC",Arial,sans-serif;--mono:"Carlito","Calibri","Noto Sans SC","PingFang SC",Arial,sans-serif;
   --ease:cubic-bezier(.22,.8,.2,1); --pad:clamp(20px,6vw,96px); --max:1240px;
 }
 *{box-sizing:border-box}
@@ -27,7 +27,7 @@ em{font-style:normal}
 /* ---------- top bar ---------- */
 .bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:16px;padding:14px var(--pad);pointer-events:none}
 .bar>*{pointer-events:auto}
-.bar .w{font-weight:600;letter-spacing:.2em;font-size:13px;color:#fff;mix-blend-mode:difference}
+.bar .w{font-size:15px;color:#fff;mix-blend-mode:difference;text-decoration:none;white-space:nowrap}.bar .w i{font-family:var(--serif);font-size:17px;opacity:.75}
 .bar .sp{flex:1}
 .lang{display:flex;background:rgba(21,14,10,.55);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:3px}
 .lang button{padding:4px 12px;border-radius:99px;font-size:13px;color:var(--ink2)}
@@ -244,7 +244,7 @@ html.zh .big{font-weight:300;letter-spacing:-.02em}
 .rail::-webkit-scrollbar{display:none}
 .rail.drag{cursor:grabbing;scroll-snap-type:none}
 .scene{flex:none;display:flex;gap:22px;align-items:flex-end;scroll-snap-align:start}
-.scene .tx{width:210px;align-self:center;padding-bottom:20px}
+.scene .tx{width:236px;align-self:center;padding-bottom:20px}
 .scene .tx small{font-size:12px;letter-spacing:.16em;color:var(--sage)}
 .scene .tx h3{font-size:24px;font-weight:300;line-height:1.2;letter-spacing:-.02em;margin:10px 0}
 html.zh .scene .tx h3{font-weight:400}
@@ -416,10 +416,68 @@ footer button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;f
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,6,4,.92);backdrop-filter:blur(10px);display:none;place-items:center;padding:24px;cursor:zoom-out}
 .lb.on{display:grid}
 .lb img{max-height:92vh;max-width:94vw;border-radius:20px}
+
+/* ============ type system shared with the main portfolio ============ */
+body{font-feature-settings:"ss01"}
+p,li,dd,figcaption,.lede,.k,.a11y span,.pat span,.bac span,.tx p,.tl p,.stat p,.mt p,.cut p,.pr p,.insc p,.iac p{text-wrap:balance}
+.u.nb{white-space:nowrap}
+.u{display:inline-block;text-wrap:balance}
+/* serif display */
+.hero h1,.h,.big,.one,.ns h3,.thanks,.stat b,.mt b,.insc .n,.lad b,.learn b,.scene .tx h3,.ringc text,.ring2 text,.insc h3,.step .b{font-family:var(--serif);font-weight:400}
+.hero h1{font-size:clamp(84px,17vw,248px);line-height:.88;letter-spacing:-.03em;margin:14px 0 22px}
+h2.h{font-size:clamp(36px,5.6vw,80px);line-height:1.04;letter-spacing:-.015em;font-weight:400;max-width:18em}
+html.zh h2.h{font-size:clamp(30px,4.6vw,62px);line-height:1.22;letter-spacing:0;font-weight:500;max-width:17em}
+.big{font-size:clamp(40px,7.4vw,112px);line-height:1;letter-spacing:-.02em;font-weight:400}
+html.zh .big{font-size:clamp(34px,6vw,88px);line-height:1.15;letter-spacing:0;font-weight:500}
+.one{font-size:clamp(30px,4.6vw,64px);line-height:1.1;letter-spacing:-.01em;max-width:22em;font-weight:400}
+html.zh .one{font-size:clamp(26px,4vw,52px);line-height:1.3;letter-spacing:0;font-weight:500}
+.ns h3{font-size:clamp(40px,7vw,96px);letter-spacing:-.02em;font-weight:400}
+html.zh .ns h3{font-weight:500;letter-spacing:0}
+.thanks{font-size:clamp(72px,18vw,260px);letter-spacing:-.03em;font-weight:400}
+html:not(.zh) .thanks{font-style:italic}
+html.zh .thanks{font-weight:500;letter-spacing:0}
+.stat b{font-size:clamp(52px,6.6vw,96px);letter-spacing:-.02em;font-weight:400}
+.mt b{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.01em;font-weight:400}
+.insc h3{font-size:26px;letter-spacing:0}.insc .n{font-size:52px}
+html.zh .insc h3,html.zh .learn b,html.zh .scene .tx h3{font-weight:500}
+.learn b{font-size:clamp(22px,2.4vw,32px);letter-spacing:0}
+.scene .tx h3{font-size:28px;letter-spacing:0;line-height:1.15}
+.hero .sub{font-weight:300;max-width:30ch}
+.pull{font-size:clamp(20px,2.4vw,30px);font-weight:300;line-height:1.3;max-width:24em;text-wrap:balance}
+.lede{max-width:52ch}
+/* mono labels */
+.k,.top,.eyebrow,.meta span,.map .ax,.tl small,.mt small,.sev,.hmw span,.ns small,.cue,.scene .tx small,.per dt,.ctrls span,.ba .t,.vs .r:first-child{font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+html.zh .k,html.zh .top,html.zh .eyebrow,html.zh .meta span,html.zh .map .ax,html.zh .tl small,html.zh .mt small,html.zh .hmw span,html.zh .ns small,html.zh .per dt{letter-spacing:.06em}
+.eyebrow{white-space:normal;letter-spacing:.14em}
+/* things that must never break */
+.chip,.opts button,.lang button,.ctrls button,.mo .hd button,.tl b,.legend span,.sev span,.moods span,.pl span,.glass span,.node h3,.lad b,.mt small,.stat b,.mt b,.frac b,.hcol small b{white-space:nowrap}
+.frac i{white-space:normal}
+.per .hd b,.per .hd small,.cut h4,.pat b,.pr h4,.a11y b{text-wrap:balance}
+@media(max-width:520px){.mo{grid-template-columns:1fr}.tlm{width:150px}}
+@media(max-width:560px){.chip{padding:6px 12px;font-size:13px}.lad{grid-template-columns:48px 1fr;gap:12px;padding:16px}}
+
+/* ---- type: same family as the resume PDFs (Carlito / Noto Sans SC) ---- */
+body{font-size:17px}
+h2.h,html.zh h2.h{font-weight:700}
+.hero h1,.h,.big,.one,.ns h3,.thanks,.insc h3,.learn b,.scene .tx h3,html.zh .h,html.zh .big,html.zh .one,html.zh .ns h3,html.zh .thanks,html.zh .insc h3,html.zh .learn b,html.zh .scene .tx h3{font-weight:700}
+.hero h1{font-size:clamp(64px,13vw,190px);line-height:.92;letter-spacing:-.035em}
+h2.h{font-size:clamp(30px,4.4vw,62px);line-height:1.06;letter-spacing:-.03em}
+html.zh h2.h{font-size:clamp(28px,3.9vw,56px);line-height:1.2;letter-spacing:0}
+.big{font-size:clamp(34px,6vw,92px);letter-spacing:-.03em}
+html.zh .big{font-size:clamp(30px,5vw,76px)}
+.one{font-size:clamp(26px,3.8vw,52px);letter-spacing:-.02em}
+html.zh .one{font-size:clamp(24px,3.4vw,46px)}
+.ns h3{font-size:clamp(34px,5.6vw,78px);letter-spacing:-.03em}
+.thanks{font-size:clamp(60px,14vw,210px);letter-spacing:-.04em;font-style:normal!important}
+.stat b{font-weight:400;font-size:clamp(44px,5.6vw,80px)}
+.mt b,.insc .n,.lad b{font-weight:400}
+.insc h3{font-size:24px}.learn b{font-size:clamp(20px,2.1vw,28px)}.scene .tx h3{font-size:24px}
+.k,.top,.eyebrow,.meta span,.map .ax,.tl small,.mt small,.sev,.hmw span,.ns small,.cue,.scene .tx small,.per dt,.ctrls span,.ba .t,.vs .r:first-child{font-weight:700;font-size:12px}
+.bar .w i{font-size:18px}
 </style>
 </head><body>
 <span class="prog" id="prog"></span>
-<div class="bar"><span class="w">CIRCLEU</span><span class="sp"></span><div class="lang" role="group" aria-label="Language"><button id="l-zh" aria-pressed="false">中</button><button id="l-en" aria-pressed="true">EN</button></div></div>
+<div class="bar"><a class="w" href="https://katherine0292.github.io/portfolio/" aria-label="Back to portfolio">← Katherine Lin <i>portfolio</i></a><span class="sp"></span><div class="lang" role="group" aria-label="Language"><button id="l-zh" aria-pressed="false">中</button><button id="l-en" aria-pressed="true">EN</button></div></div>
 <nav class="dots" id="dots" aria-label="Chapters"></nav>
 
 <!-- 00 HERO -->
@@ -428,7 +486,7 @@ footer button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;f
     <div>
       <p class="eyebrow rv" data-t="Apple Foundation Program · Sydney 2026|Apple Foundation Program · 悉尼 2026"></p>
       <h1 class="rv" style="--d:.08s">CircleU</h1>
-      <p class="sub rv" style="--d:.16s" data-t="Prepare for the conversation that's hard to start.|帮用户准备一次难开口的对话"></p>
+      <p class="sub rv" style="--d:.16s" data-t="Prepare for the conversation that's hard to start.|帮用户准备¦一次难开口的对话"></p>
       <div class="meta rv" style="--d:.24s">
         <div><span data-t="Role|角色"></span><p data-t="Product lead<br>AI product &amp; UX design|产品负责人<br>AI 产品与体验设计"></p></div>
         <div><span data-t="Timeline|周期"></span><p data-t="May – Nov 2026<br>3 versions|2026.05 – 11<br>3 个版本"></p></div>
@@ -489,7 +547,7 @@ footer button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;f
     <div class="sec g2">
       <div class="rv">
         <span class="k" data-t="Where existing products stop|现有产品停在哪里"></span>
-        <p style="font-size:clamp(20px,2.4vw,30px);font-weight:300;line-height:1.3;max-width:20ch" data-t="They log feelings, coach speeches, or rewrite text. None prepares you for one specific person.|它们记录情绪、训练演讲或改写文字，没有一个帮你准备面对某个具体的人。"></p>
+        <p class="pull" data-t="They log feelings, coach speeches, or rewrite text. None prepares you for one specific person.|它们记录情绪、训练演讲或改写文字，没有一个帮你准备面对某个具体的人。"></p>
       </div>
       <div class="map rv" role="img" aria-label="Positioning map">
         <span class="ax t" data-t="prepares what to say|帮你准备怎么说"></span><span class="ax b" data-t="records only|只记录"></span>
@@ -501,7 +559,7 @@ footer button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;f
       </div>
     </div>
     <p class="rv" style="margin-top:14px;font-size:12px;color:var(--ink3);text-align:right" data-t="Illustrative positioning from my competitor analysis|示意图：基于我的竞品分析"></p>
-    <div class="hmw rv" style="margin-top:32px"><span>How might we</span><p data-t="How might we help newcomers aged 18–25 sort out their thoughts around a hard conversation — and say it their own way?|如何帮助刚进入新环境的 18–25 岁年轻人，在困难对话前后理清想法，并用自己的方式表达？"></p></div>
+    <div class="hmw rv" style="margin-top:32px"><span>How might we</span><p data-t="How might we help newcomers aged&nbsp;18–25 sort out their thoughts around a hard conversation — and say it their own way?|如何帮助刚进入新环境的 18–25 岁年轻人，在困难对话前后理清想法，并用自己的方式表达？"></p></div>
   </div>
 </section>
 
@@ -509,7 +567,7 @@ footer button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;f
 <section class="slide dark" id="research" data-nav="Research|用户研究">
   <div class="in">
     <div class="top"><b data-t="03 — User research|03 — 用户研究"></b><span>03 / 11</span></div>
-    <h2 class="h rv" data-t="People don't need more ideas. They need a way to say them.|用户需要的不是更多想法，而是合适的表达方式。"></h2>
+    <h2 class="h rv" data-t="People don't need more ideas. They need a way to say them.|用户需要的不是¦更多想法，¦而是合适的表达方式。"></h2>
     <p class="lede rv" data-t="20 surveys · 3 semi-structured interviews · desk research · competitor analysis (Finch, Yoodli)|20 份问卷 · 3 场半结构化访谈 · 桌面研究 · 竞品分析（Finch、Yoodli）"></p>
     <div class="ins sec">
       <div class="insc rv"><span class="n">01</span><h3 data-t="Fear of judgement|担心被评判"></h3><p data-t="People stay silent rather than risk saying it wrong.|宁可不说，也怕说错。"></p><div class="to" data-t="No scoring, no lecturing, every step skippable|不打分、不说教、每步可跳过"></div></div>
@@ -540,7 +598,7 @@ footer button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;f
   <div class="in">
     <div class="top"><b data-t="04 — Product strategy|04 — 产品策略"></b><span>04 / 11</span></div>
     <h2 class="h rv" data-t="Decide what not to build first.|先确定不做什么。"></h2>
-    <p class="one sec rv" style="margin-top:40px">Write down a hard moment. <em>Understand it.</em> Say what you mean.</p>
+    <p class="one sec rv" style="margin-top:40px" data-t="Write down a hard moment. <em>Understand it.</em> Say what you mean.|写下难开口的时刻。<em>理解它。</em>说出你的本意。"></p>
     <div class="sec g2 w" style="align-items:start">
       <div class="rv"><p class="lede" style="margin:0" data-t="v1 proved the need but had too many features and an account wall. From v2 on, one thread: Write → Reflect → Talk.|v1 验证了需求，但功能太多、需先注册。v2 起收窄为一条主线：记录 → 反思 → 表达。"></p></div>
       <div class="ladder rv">
@@ -645,7 +703,7 @@ footer button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;f
         <div class="grid19" id="g19"></div>
         <div class="legend"><span style="--c:var(--ok)"><b>8</b><em data-t="pass|通过"></em></span><span style="--c:var(--mid)"><b>9</b><em data-t="to improve|待改进"></em></span><span style="--c:var(--bad)"><b>2</b><em data-t="fail|未通过"></em></span></div>
       </div>
-      <div class="rv"><p style="font-size:clamp(20px,2.4vw,30px);font-weight:300;line-height:1.3;max-width:22ch" data-t="Empty, filler and swearing-only inputs are fixed by the content gate. The open ones are sensitive cases.|空输入、凑数和纯脏话已由“内容门槛”修复；未解决的多是敏感内容。"></p><p style="margin-top:14px;font-size:13px;color:var(--ink3)" data-t="Local engine, 5 Nov 2026.|本地引擎，2026 年 11 月 5 日测试。"></p></div>
+      <div class="rv"><p class="pull" data-t="Empty, filler and swearing-only inputs are fixed by the content gate. The open ones are sensitive cases.|空输入、凑数和纯脏话，¦已由“内容门槛”修复；¦未解决的多是敏感内容。"></p><p style="margin-top:14px;font-size:13px;color:var(--ink3)" data-t="Local engine, 5 Nov 2026.|本地引擎，2026 年 11 月 5 日测试。"></p></div>
     </div>
   </div>
 </section>
@@ -654,7 +712,7 @@ footer button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;f
 <section class="slide light" id="evo" data-nav="Iteration|迭代验证">
   <div class="in">
     <div class="top"><b data-t="08 — Iteration &amp; validation|08 — 迭代与验证"></b><span>08 / 11</span></div>
-    <h2 class="h rv" data-t="The gains came from fixing broken flows, not adding AI.|体验提升来自修复流程断点，而不是增加 AI 功能。"></h2>
+    <h2 class="h rv" data-t="The gains came from fixing broken flows, not adding AI.|体验提升来自¦修复流程断点，¦而不是增加 AI 功能。"></h2>
     <div class="tl sec">
       <div class="rv"><small data-t="May|5 月"></small><b data-t="Low-fi|低保真"></b><p data-t="10 user stories, sketches|10 条用户故事、草图"></p></div>
       <div class="rv" style="--d:.06s"><small data-t="Jun|6 月"></small><b>v1</b><p data-t="TestFlight: voice, community, tasks|TestFlight：语音、社区、任务"></p></div>
@@ -678,7 +736,7 @@ footer button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;f
     <div class="sec res">
       <div class="rv" id="res">
         <span class="k" data-t="Usability test|可用性测试"></span>
-        <p style="font-size:clamp(22px,2.6vw,34px);font-weight:300;line-height:1.25;max-width:20ch" data-t="10 think-aloud sessions. Cut reflection from 5 parts to 3 and added “processed on this phone”.|10 场出声思考测试。反思页从 5 部分减到 3 部分，并加入“仅在本机处理”。"></p>
+        <p class="pull" data-t="10 think-aloud sessions. Cut reflection from 5 parts to 3 and added “processed on this phone”.|10 场出声思考测试。反思页从 5 部分减到 3 部分，并加入“仅在本机处理”。"></p>
         <p style="margin-top:14px;font-size:13px;color:var(--ink3)" data-t="Tasks: write · edit reflection · copy a line · log their reply · find an entry|任务：记录 · 修改反思 · 复制一句 · 记录回复 · 找旧记录"></p>
       </div>
       <svg class="ring2 rv" id="ring2" viewBox="0 0 220 220" role="img" aria-label="6/10 to 9/10">
@@ -705,7 +763,7 @@ footer button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;f
 <section class="slide dark2" id="ds" data-nav="Design system|设计系统">
   <div class="in">
     <div class="top"><b data-t="09 — Visual &amp; motion|09 — 视觉与动效"></b><span>09 / 11</span></div>
-    <h2 class="h rv" data-t="From a cold penguin to a warm clay otter, Podo.|从冷色企鹅，到暖色黏土风格的 Podo。"></h2>
+    <h2 class="h rv" data-t="From a cold penguin to Podo, a warm clay otter.|从冷色企鹅，¦到暖色黏土风格的 Podo。"></h2>
     <p class="lede rv" data-t="v3 takes its colours from the character, lets scene art fill the screen and floats the UI above it. Motion is restrained and can be turned off.|v3 的颜色取自角色，场景插画铺满画面，界面浮在上层；动效克制，可关闭。"></p>
     <div class="sw sec rv">
       <div style="--c:#6E4330;--t:#fff"><b>Cocoa</b><span data-t="primary button, sent bubble|主按钮、已发送气泡"></span><code>#6E4330</code></div>
@@ -775,7 +833,7 @@ footer button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;f
 <section class="slide dark2" id="end" data-nav="Reflection|复盘">
   <div class="in">
     <div class="top"><b data-t="11 — Reflection &amp; next|11 — 复盘与下一步"></b><span>11 / 11</span></div>
-    <h2 class="h rv" data-t="A complete flow beats more features.|完整的流程比更多功能更重要。"></h2>
+    <h2 class="h rv" data-t="A complete flow beats more features.|完整的流程¦比更多功能更重要。"></h2>
     <div class="learn sec">
       <div class="rv"><span>01</span><b data-t="Complete the flow first|先补全流程"></b><p data-t="The biggest gain was the step after speaking, not more AI.|最大的提升是补上“说完之后”，而不是更强的 AI。"></p></div>
       <div class="rv"><span>02</span><b data-t="Design the AI's boundary|设计 AI 的边界"></b><p data-t="“Two readings, you choose” meets the need without guessing.|“两种理解，由你选”既满足需求，又避免猜测。"></p></div>
@@ -812,8 +870,13 @@ const T=(s)=>{const i=s.indexOf('|');const p=s.split('|');return L==='en'?p[0]:p
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- language ---------- */
+const PHR='.h,.big,.one,.hero .sub,.ns h3,.hmw p,.pull,.thanks,.learn b,.insc h3,.step h4,.scene .tx h3';
+const SPLIT=/(?<=[，。；：？！、])|(?<=[.?!:;,—→])\s+/;
+const isCJK=s=>/[　-鿿]/.test(s);
+function pieces(text){const out=[];text.split('¦').forEach(seg=>{let ps=seg.split(SPLIT).map(x=>x.trim()).filter(Boolean),acc='';ps.forEach((p,i)=>{acc=acc?acc+(isCJK(acc)?'':' ')+p:p;const short=isCJK(acc)?acc.replace(/[^　-鿿]/g,'').length<4:acc.length<14;if(!short||/[.?!。！？]$/.test(acc)||i===ps.length-1){out.push(acc);acc=''}});if(acc)out.push(acc)});return out}
+function phrase(){$$(PHR).forEach(el=>{if(!el.hasAttribute('data-t')&&!el.closest('.scene')&&el.dataset.ph)return;el.dataset.ph=1;const nodes=[...el.childNodes];el.textContent='';nodes.forEach(n=>{if(n.nodeType===3){const ps=pieces(n.textContent);ps.forEach((p,i)=>{const sp=document.createElement('span');const short=isCJK(p)?p.replace(/[^　-鿿]/g,'').length<=10:p.length<=22;sp.className='u'+(short?' nb':'');sp.textContent=p;el.appendChild(sp);if(i<ps.length-1&&!isCJK(p.slice(-1)))el.appendChild(document.createTextNode(' '))})}else if(n.nodeType===1&&n.tagName!=='BR'){const sp=document.createElement('span');sp.className='u';sp.appendChild(n);el.appendChild(sp)}else el.appendChild(n)})})}
 function applyText(){$$('[data-t]').forEach(el=>{el.innerHTML=T(el.dataset.t)});$$('.dots a span').forEach(s=>s.textContent=T(s.dataset.n));$('#ring-cap').textContent=T('before 6/10|改版前 6/10')}
-function setLang(l){L=l;R.lang=l==='en'?'en':'zh-CN';R.classList.toggle('zh',l!=='en');$('#l-zh').setAttribute('aria-pressed',l!=='en');$('#l-en').setAttribute('aria-pressed',l==='en');ss('cu-lang3',l);applyText();renderPG();buildRail()}
+function setLang(l){L=l;R.lang=l==='en'?'en':'zh-CN';R.classList.toggle('zh',l!=='en');$('#l-zh').setAttribute('aria-pressed',l!=='en');$('#l-en').setAttribute('aria-pressed',l==='en');ss('cu-lang3',l);applyText();renderPG();buildRail();phrase()}
 $('#l-zh').onclick=()=>setLang('zh');$('#l-en').onclick=()=>setLang('en');
 
 /* ---------- side dots + progress ---------- */
