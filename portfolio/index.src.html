@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CircleU — Katherine Lin</title>
+<meta name="description" content="CircleU: an iPhone app that helps people prepare for a hard conversation. Product, research, AI interaction and UI/UX case study.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg:#150E0A; --bg2:#1D1410; --panel:#271B15; --panel2:#2F2119;
+  --ink:#FBF3E8; --ink2:#C4B3A2; --ink3:#8F7D6D; --line:rgba(251,243,232,.13);
+  --cocoa:#6E4330; --cocoa2:#9A6446; --sage:#7FA880; --sage-d:#5F8460; --amber:#EBB879; --oat:#F2E8DB; --cream:#FFFBF5;
+  --lk:#3A2619; --lk2:#7A6454; --lline:rgba(58,38,25,.14);
+  --ok:#8CC08D; --mid:#E6B566; --bad:#E58B79;
+  --f:"Carlito","Calibri","PingFang SC","Noto Sans SC","Microsoft YaHei",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Carlito","Calibri","PingFang SC","Noto Sans SC","Microsoft YaHei",Arial,sans-serif;--mono:"Carlito","Calibri","PingFang SC","Noto Sans SC","Microsoft YaHei",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1); --pad:clamp(20px,6vw,96px); --max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p,figure{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:8px}
+em{font-style:normal}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:16px;padding:14px var(--pad);pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar .w{font-size:15px;color:#fff;mix-blend-mode:difference;text-decoration:none;white-space:nowrap}.bar .w i{font-family:var(--serif);font-size:17px;opacity:.75}
+.bar .sp{flex:1}
+.lang{display:flex;background:rgba(21,14,10,.55);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{padding:4px 12px;border-radius:99px;font-size:13px;color:var(--ink2)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--sage),var(--amber));z-index:60}
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:none;flex-direction:column;gap:2px}
+.dots a{display:flex;align-items:center;justify-content:flex-end;gap:10px;height:20px;color:transparent;font-size:12px;text-decoration:none}
+.dots a i{width:6px;height:6px;border-radius:50%;background:var(--ink3);opacity:.6;transition:.3s var(--ease)}
+.dots a span{opacity:0;transform:translateX(6px);transition:.3s var(--ease);background:rgba(21,14,10,.8);padding:2px 10px;border-radius:99px;white-space:nowrap}
+.dots a:hover span{opacity:1;transform:none;color:var(--ink)}
+.dots a.on i{height:18px;border-radius:4px;background:var(--sage);opacity:1}
+@media(min-width:1100px){.dots{display:flex}}
+
+/* ---------- slide scaffold ---------- */
+.slide{position:relative;padding:clamp(96px,12vw,160px) var(--pad) clamp(72px,9vw,128px);overflow:hidden}
+.slide>.in{max-width:var(--max);margin:0 auto;position:relative;z-index:1}
+.slide.dark{background:radial-gradient(60% 50% at 88% 0%,rgba(127,168,128,.20),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(110,67,48,.35),transparent 70%),var(--bg)}
+.slide.dark2{background:radial-gradient(55% 45% at 10% 0%,rgba(235,184,121,.12),transparent 70%),radial-gradient(60% 50% at 100% 100%,rgba(127,168,128,.16),transparent 70%),var(--bg2)}
+.slide.light{background:var(--oat);color:var(--lk);--ink:var(--lk);--ink2:var(--lk2);--ink3:#9C8878;--line:var(--lline)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:clamp(40px,6vw,80px);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.top b{color:var(--ink2);font-weight:500}
+h2.h{font-size:clamp(30px,4.6vw,64px);line-height:1.08;font-weight:300;letter-spacing:-.03em;max-width:18ch;text-wrap:balance}
+html.zh h2.h{font-weight:400;letter-spacing:-.01em;max-width:16ch;line-height:1.2}
+.lede{margin-top:20px;max-width:46ch;color:var(--ink2);font-size:clamp(15px,1.3vw,18px)}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);font-weight:500;margin-bottom:18px;display:block}
+html.zh .k{letter-spacing:.1em}
+.sec{margin-top:clamp(56px,8vw,112px)}
+.g2{display:grid;gap:clamp(28px,5vw,72px);grid-template-columns:1fr}
+@media(min-width:900px){.g2{grid-template-columns:1fr 1fr;align-items:center}.g2.w{grid-template-columns:5fr 7fr}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- phone frame ---------- */
+.ph{--pw:220px;width:var(--pw);flex:none;aspect-ratio:860/1869;border-radius:calc(var(--pw)*.165);padding:calc(var(--pw)*.028);background:linear-gradient(145deg,#3a2c24,#0d0806);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 80px -20px rgba(0,0,0,.65),0 0 120px -30px rgba(127,168,128,.25);cursor:zoom-in;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:calc(var(--pw)*.14)}
+.light .ph{box-shadow:0 0 0 1px rgba(0,0,0,.08),0 30px 60px -20px rgba(58,38,25,.4)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:grid;align-items:center;padding-top:110px}
+.hero>.in{width:100%;display:grid;gap:48px;grid-template-columns:1fr}
+@media(min-width:960px){.hero>.in{grid-template-columns:1.05fr 1fr;gap:24px}}
+.eyebrow{font-size:12px;letter-spacing:.2em;white-space:nowrap;text-transform:uppercase;color:var(--sage)}
+.hero h1{font-size:clamp(64px,13vw,184px);line-height:.9;font-weight:300;letter-spacing:-.055em;margin:18px 0 22px;background:linear-gradient(180deg,#fff 20%,#d9c3ac 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(18px,2vw,26px);color:var(--ink);max-width:30ch;font-weight:300;line-height:1.35}
+.meta{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;max-width:520px}
+.meta span{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.meta p{font-size:14.5px;color:var(--ink2);line-height:1.5}
+.stage{position:relative;height:clamp(420px,56vw,720px)}
+.stage .ph{position:absolute;--pw:clamp(150px,19vw,250px)}
+.stage .p1{left:2%;top:14%;transform:rotate(-6deg);animation:fl 7s ease-in-out infinite}
+.stage .p2{left:50%;top:0;transform:translateX(-50%);z-index:2;--pw:clamp(170px,22vw,290px);animation:fl 8s ease-in-out -2s infinite}
+.stage .p3{right:2%;top:20%;transform:rotate(6deg);animation:fl 9s ease-in-out -4s infinite}
+.stage .podo{position:absolute;z-index:3;width:clamp(90px,12vw,170px);left:-2%;bottom:-2%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+@keyframes fl{50%{translate:0 -14px}}
+.cue{position:absolute;left:50%;bottom:26px;translate:-50% 0;font-size:11px;letter-spacing:.3em;color:var(--ink3);text-transform:uppercase;display:none}
+@media(min-width:960px){.cue{display:block}}
+
+/* ---------- loop diagram ---------- */
+.loop{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(40px,6vw,72px)}
+.loop::before{content:"";position:absolute;left:12.5%;right:12.5%;top:56px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px)}
+.loop::after{content:"";position:absolute;left:12.5%;top:56px;height:2px;width:0;background:linear-gradient(90deg,var(--sage),var(--amber));transition:width 2.2s var(--ease) .3s}
+.loop.in::after{width:75%}
+.node{position:relative;z-index:1;text-align:center}
+.node .c{width:112px;height:112px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--panel2),var(--panel));border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.node .c img{width:78px}
+.node h3{font-size:clamp(17px,1.8vw,24px);font-weight:500;letter-spacing:-.01em}
+.node p{font-size:13px;color:var(--ink3);margin-top:2px}
+@media(max-width:640px){.loop{grid-template-columns:repeat(2,1fr);row-gap:32px}.loop::before,.loop::after{display:none}.node .c{width:88px;height:88px}.node .c img{width:60px}}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:8px 16px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:var(--ink2);background:rgba(255,255,255,.03)}
+.chip.s{background:var(--sage-d);border-color:transparent;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px;margin-top:clamp(48px,7vw,88px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat b{display:block;font-size:clamp(44px,6vw,88px);font-weight:200;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stat b small{font-size:.4em;color:var(--ink3);font-weight:300;letter-spacing:0}
+.stat p{margin-top:10px;font-size:13.5px;color:var(--ink2);max-width:20ch;line-height:1.45}
+
+/* ---------- problem ---------- */
+.big{font-size:clamp(34px,6.4vw,92px);font-weight:200;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
+html.zh .big{font-weight:300;letter-spacing:-.02em}
+.big em{color:var(--cocoa2)}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,3vw,40px)}
+.ringc{text-align:center}
+.ringc svg{width:100%;max-width:200px;overflow:visible}
+.ringc circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ringc .bg{stroke:var(--line)}
+.ringc .fg{stroke:var(--cocoa);stroke-dasharray:289;stroke-dashoffset:289;transition:stroke-dashoffset 1.8s var(--ease) .2s;transform:rotate(-90deg);transform-origin:50% 50%}
+.in .ringc .fg,.ringc.in .fg{stroke-dashoffset:calc(289 - 289*var(--v))}
+.ringc text{font:200 34px var(--f);fill:var(--ink);text-anchor:middle;letter-spacing:-.04em}
+.ringc text small{font-size:16px}
+.ringc p{margin-top:12px;font-size:13.5px;color:var(--ink2);line-height:1.4}
+.map{position:relative;aspect-ratio:1/1;max-width:520px;margin:0 auto;width:100%;border-radius:28px;background:linear-gradient(var(--lline),var(--lline)) 50% 0/1px 100% no-repeat,linear-gradient(var(--lline),var(--lline)) 0 50%/100% 1px no-repeat,rgba(255,251,245,.55);border:1px solid var(--lline)}
+.map .ax{background:#FAF3EA;padding:2px 8px;border-radius:6px;position:absolute;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.map .ax.t{top:14px;left:50%;translate:-50% 0}.map .ax.b{bottom:14px;left:50%;translate:-50% 0}.map .ax.l{left:14px;top:50%;translate:0 -50%;writing-mode:vertical-rl;rotate:180deg}.map .ax.r{right:14px;top:50%;translate:0 -50%;writing-mode:vertical-rl}
+.map .d{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.map .d i{width:18px;height:18px;border-radius:50%;background:var(--ink3);opacity:.55}
+.map .d.me i{width:44px;height:44px;background:var(--cocoa);opacity:1;box-shadow:0 0 0 10px rgba(110,67,48,.15);animation:pu 2.6s ease-in-out infinite}
+.map .d.me{font-weight:600;font-size:16px}
+@keyframes pu{50%{box-shadow:0 0 0 20px rgba(110,67,48,0)}}
+.map .d .n{color:var(--ink2);font-size:12px}
+.hmw{margin-top:clamp(48px,6vw,88px);padding:clamp(24px,4vw,44px);border-radius:28px;background:var(--lk);color:var(--cream);display:grid;gap:10px}
+.hmw span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.hmw p{font-size:clamp(18px,2.2vw,28px);font-weight:300;line-height:1.35;max-width:36ch}
+
+/* ---------- research ---------- */
+.ins{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:860px){.ins{grid-template-columns:repeat(3,1fr)}}
+.insc{padding:28px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);display:flex;flex-direction:column;gap:14px;min-height:260px}
+.insc .n{font-size:48px;font-weight:200;color:var(--sage);line-height:1;letter-spacing:-.04em}
+.insc h3{font-size:22px;font-weight:400;letter-spacing:-.01em}
+.insc p{font-size:14px;color:var(--ink2)}
+.insc .to{margin-top:auto;padding-top:16px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink)}
+.insc .to::before{content:"→ ";color:var(--sage)}
+.pers{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:860px){.pers{grid-template-columns:repeat(3,1fr)}}
+.per{border-radius:24px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.per .hd{display:flex;align-items:center;gap:16px;padding:22px 24px 8px}
+.per .hd img{width:64px;height:64px;border-radius:50%;background:var(--panel2);padding:6px}
+.per .hd b{display:block;font-size:20px;font-weight:500}
+.per .hd small{color:var(--ink3);font-size:13px}
+.per dl{margin:0;padding:8px 24px 24px;display:grid;gap:14px}
+.per dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.per dd{margin:2px 0 0;font-size:14.5px;color:var(--ink)}
+.per .help dd{color:var(--sage)}
+.boards{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:860px){.boards{grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr}.boards figure:first-child{grid-row:span 2}}
+.boards figure{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:var(--panel)}
+.boards img{width:100%;height:100%;object-fit:contain;background:#fff;transition:transform .8s var(--ease)}
+.boards figure:hover img{transform:scale(1.03)}
+.boards figcaption{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:99px;background:rgba(21,14,10,.75);backdrop-filter:blur(8px);font-size:12px;color:var(--ink)}
+
+/* ---------- strategy ---------- */
+.one{font-size:clamp(26px,4vw,56px);font-weight:200;line-height:1.15;letter-spacing:-.03em;max-width:20ch}
+.one em{color:var(--sage)}
+.ladder{display:grid;gap:12px}
+.lad{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:center;padding:18px 22px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.lad.p0{background:linear-gradient(90deg,rgba(127,168,128,.22),rgba(127,168,128,.04));border-color:rgba(127,168,128,.4)}
+.lad b{font-size:28px;font-weight:200;letter-spacing:-.02em;color:var(--ink)}
+.lad.no b{color:var(--ink3);text-decoration:line-through;text-decoration-thickness:1px}
+.lad .chips{gap:8px}.lad .chip{padding:5px 12px;font-size:13px}
+.lad.no .chip{text-decoration:line-through;color:var(--ink3);opacity:.8}
+.cuts{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.cuts{grid-template-columns:repeat(5,1fr)}}
+.cut{padding:22px 18px;border-radius:20px;border:1px dashed rgba(229,139,121,.4);display:flex;flex-direction:column;gap:8px}
+.cut h4{font-size:18px;font-weight:500;text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px}
+.cut p{font-size:13px;color:var(--ink2);line-height:1.45}
+
+/* ---------- AI decisions ---------- */
+.vs{border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.vs .r{display:grid;grid-template-columns:.8fr 1fr 1.2fr;align-items:center;padding:16px 22px;border-top:1px solid var(--line);font-size:14.5px}
+.vs .r:first-child{border-top:0;background:rgba(255,255,255,.04);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.vs .r span:first-child{color:var(--ink3);font-size:13px}
+.vs .r .no{color:var(--ink2)}
+.vs .r .yes{color:var(--ink);position:relative;padding-left:20px}
+.vs .r .yes::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--sage)}
+.vs .r .win{color:var(--ink2)}.vs .r .win.yes{color:var(--ink)}
+.chain{display:grid;gap:0;position:relative}
+.step{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;padding-bottom:30px;position:relative}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px)}
+.step:last-child::before{display:none}
+.step .b{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:300;border:1px solid var(--line);background:var(--panel);transition:.5s var(--ease)}
+.step.on .b{background:var(--sage-d);border-color:transparent;color:#fff;box-shadow:0 0 0 10px rgba(127,168,128,.18)}
+.step h4{font-size:18px;font-weight:500;padding-top:6px}
+.step p{font-size:14px;color:var(--ink2)}
+.prin{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.prin{grid-template-columns:repeat(4,1fr)}}
+.pr{padding:24px 20px;border-radius:22px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;min-height:170px}
+.pr svg{width:30px;height:30px;stroke:var(--sage);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pr h4{font-size:17px;font-weight:500;line-height:1.3}
+.pr p{font-size:13px;color:var(--ink2)}
+
+/* ---------- playground ---------- */
+.play{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr;padding:clamp(20px,3vw,40px);border-radius:32px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line)}
+@media(min-width:900px){.play{grid-template-columns:1.1fr .9fr;align-items:center}}
+.ctl{display:grid;gap:22px}
+.ctl .opts{display:flex;flex-wrap:wrap;gap:8px}
+.ctl .opts button{padding:7px 14px;border-radius:99px;border:1px solid var(--line);font-size:13.5px;color:var(--ink2);transition:.25s}
+.ctl .opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl textarea{width:100%;min-height:96px;resize:vertical;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit;font-size:14.5px;padding:14px 16px}
+.verdict{display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:16px;background:rgba(127,168,128,.14);border:1px solid rgba(127,168,128,.35);font-size:14.5px}
+.verdict i{width:10px;height:10px;border-radius:50%;background:var(--sage);flex:none}
+.mini{width:min(100%,340px);margin:0 auto;border-radius:34px;padding:18px;background:linear-gradient(170deg,#E9EBDC,#F6EEE2);color:#3A2619;font-size:13px;min-height:420px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);display:grid;gap:8px;align-content:start}
+.mini .mh{text-align:center;font-weight:600;font-size:14px;padding:2px 0 6px}
+.mini .l{font-size:11px;color:#8A7260;margin-top:6px}
+.mini .w,.mini .f{background:rgba(255,251,245,.85);border-radius:14px;padding:10px 12px;line-height:1.45}
+.mini .pop{background:rgba(255,251,245,.95);border-radius:18px;padding:12px;display:grid;gap:4px;animation:pop .5s var(--ease)}
+.mini .src{font-size:11px;color:#8A7260}
+.mini .why{display:flex;gap:6px;background:#F3E6D2;border-radius:10px;padding:6px 8px;font-size:11.5px}
+.mini .gate{display:flex;gap:10px;align-items:center;background:#F3E6D2;border-radius:16px;padding:12px;animation:pop .5s var(--ease)}
+.mini .gate img{width:44px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.pat{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.pat{grid-template-columns:repeat(4,1fr)}}
+.pat div{padding:20px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.pat b{display:block;font-size:16px;font-weight:500;margin-bottom:6px}
+.pat span{font-size:13px;color:var(--ink2);line-height:1.45;display:block}
+.acc{display:grid;gap:32px;grid-template-columns:1fr}
+@media(min-width:900px){.acc{grid-template-columns:1fr 1fr;align-items:center}}
+.grid19{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:460px}
+.grid19 i{aspect-ratio:1;border-radius:10px;display:block;background:var(--ok);transform:scale(.4);opacity:0;transition:transform .5s var(--ease),opacity .5s;transition-delay:var(--d)}
+.grid19.in i{transform:none;opacity:1}
+.grid19 i.g{background:var(--mid)}.grid19 i.f{background:var(--bad)}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--ink2)}
+.legend b{font-size:28px;font-weight:300;color:var(--ink);margin-right:6px;letter-spacing:-.02em}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:8px}
+
+/* ---------- prototype rail ---------- */
+.railw{position:relative;margin:0 calc(var(--pad)*-1)}
+.rail{scroll-padding-left:var(--pad);display:flex;gap:clamp(40px,6vw,96px);overflow-x:auto;padding:12px var(--pad) 40px;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.scene{flex:none;display:flex;gap:22px;align-items:flex-end;scroll-snap-align:start}
+.scene .tx{width:236px;align-self:center;padding-bottom:20px}
+.scene .tx small{font-size:12px;letter-spacing:.16em;color:var(--sage)}
+.scene .tx h3{font-size:24px;font-weight:300;line-height:1.2;letter-spacing:-.02em;margin:10px 0}
+html.zh .scene .tx h3{font-weight:400}
+.scene .tx p{font-size:13.5px;color:var(--ink2);line-height:1.5}
+.scene .ph{--pw:clamp(190px,17vw,230px)}
+.ctrls{display:flex;gap:10px;align-items:center;margin-top:8px}
+.ctrls button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);font-size:18px;transition:.25s}
+.ctrls button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.ctrls button:disabled{opacity:.3;cursor:default}
+.ctrls span{font-size:13px;color:var(--ink3);margin-left:8px}
+
+/* ---------- iteration ---------- */
+.tl{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 16px;position:relative}
+@media(min-width:900px){.tl{grid-template-columns:repeat(6,1fr);gap:16px}.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}}
+.tl div{position:relative;padding-top:34px}
+.tl div::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--oat);border:2px solid var(--cocoa);z-index:1}
+.tl div.hl::before{background:var(--cocoa)}
+.tl small{font-size:12px;color:var(--ink3);letter-spacing:.1em}
+.tl b{display:block;font-size:17px;font-weight:500;margin:2px 0}
+.tl p{font-size:13px;color:var(--ink2);line-height:1.45}
+.iaw{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:900px){.iaw{grid-template-columns:repeat(3,1fr)}}
+.iac{padding:24px;border-radius:24px;background:rgba(255,251,245,.6);border:1px solid var(--lline)}
+.iac svg{width:100%;height:120px;overflow:visible}
+.iac small{font-size:12px;color:var(--ink3);letter-spacing:.14em}
+.iac h4{font-size:17px;font-weight:500;margin:4px 0 4px}
+.iac p{font-size:13px;color:var(--ink2);line-height:1.45}
+.nd rect{fill:var(--cream);stroke:var(--cocoa);stroke-width:1.5}
+.nd.x rect{stroke:var(--ink3);stroke-dasharray:4 4;fill:transparent}
+.nd text{font:500 11px var(--f);fill:var(--lk);text-anchor:middle}
+.nd.x text{fill:var(--ink3);text-decoration:line-through}
+.ln{stroke:var(--sage-d);stroke-width:2;fill:none;stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset 1.2s var(--ease) .4s}
+.in .ln{stroke-dashoffset:0}
+.bag{padding-top:34px;display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr;justify-items:center}
+@media(min-width:800px){.bag{grid-template-columns:repeat(3,1fr)}}
+.ba{--pw:250px;position:relative;width:var(--pw);aspect-ratio:860/1869;border-radius:calc(var(--pw)*.165);padding:calc(var(--pw)*.028);background:#1b120d;box-shadow:0 30px 60px -20px rgba(58,38,25,.45);user-select:none}
+.ba .cl{position:absolute;inset:calc(var(--pw)*.028);border-radius:calc(var(--pw)*.14);overflow:hidden}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .af{clip-path:inset(0 0 0 var(--p,50%))}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.4)}
+.ba .hd::after{content:"⇆";position:absolute;top:50%;left:50%;translate:-50% -50%;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--lk);display:grid;place-items:center;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.ba .t{position:absolute;top:-34px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;letter-spacing:.1em}
+.ba .t.l{left:4px}.ba .t.r{right:4px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.bac{text-align:center;margin-top:18px;max-width:250px}
+.bac b{font-size:17px;font-weight:500;display:block}
+.bac span{font-size:13px;color:var(--ink2);display:block;margin-top:2px;line-height:1.45}
+.res{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:1fr}
+@media(min-width:900px){.res{grid-template-columns:1fr 1fr;align-items:center}}
+.ring2{width:min(100%,320px);margin:0 auto;display:block}
+.ring2 circle{fill:none;stroke-width:12;stroke-linecap:round}
+.ring2 .bg{stroke:var(--lline)}
+.ring2 .a{stroke:var(--ink3);stroke-dasharray:590;stroke-dashoffset:590;transition:stroke-dashoffset 1.6s var(--ease) .2s}
+.ring2 .b{stroke:var(--cocoa);stroke-dasharray:490;stroke-dashoffset:490;transition:stroke-dashoffset 1.8s var(--ease) .9s}
+.ring2.in .a{stroke-dashoffset:calc(590 - 590*.6)}
+.ring2.in .b{stroke-dashoffset:calc(490 - 490*.9)}
+.ring2 text{fill:var(--lk);text-anchor:middle}
+.hf{display:flex;gap:clamp(12px,3vw,40px);align-items:flex-end;margin:12px 0 4px}
+.hcol{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
+.hcol .sq{display:flex;flex-direction:column-reverse;gap:4px;width:100%;max-width:56px}
+.hcol .sq i{height:16px;border-radius:4px;background:var(--c);opacity:0;transform:scaleX(.3);transition:.5s var(--ease);transition-delay:var(--d)}
+.hf.in .sq i{opacity:1;transform:none}
+.hcol .sq i.o{background:transparent;border:2px solid var(--c)}
+.hcol small{font-size:12px;color:var(--ink3);margin-top:6px;text-align:center;line-height:1.3}
+.sev{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:14px}
+.sev span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:7px}
+.top4{margin-top:30px;display:grid;gap:0;border-top:1px solid var(--lline)}
+.top4 div{display:grid;grid-template-columns:1fr 24px 1.2fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--lline);font-size:14px;align-items:center}
+.top4 div span:nth-child(2){color:var(--sage-d);text-align:center}
+.top4 div span:first-child{color:var(--ink2)}
+@media(max-width:600px){.top4 div{grid-template-columns:1fr;gap:2px}.top4 div span:nth-child(2){display:none}}
+
+/* ---------- visual ---------- */
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sw div{aspect-ratio:3/3.4;border-radius:24px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);color:var(--t);border:1px solid var(--line)}
+.sw b{font-size:18px;font-weight:500}.sw span{font-size:12px;opacity:.8;line-height:1.35}
+.sw code{font:500 11px/1 var(--f);letter-spacing:.08em;opacity:.7;margin-top:8px}
+@media(max-width:700px){.sw{grid-template-columns:repeat(2,1fr)}.sw div{aspect-ratio:auto;min-height:130px}}
+.moods{display:flex;gap:10px;flex-wrap:wrap}
+.moods span{display:flex;align-items:center;gap:10px;padding:6px 18px 6px 8px;border-radius:99px;background:var(--c);color:#3A2619;font-size:14px;font-weight:500}
+.moods img{width:40px;height:40px}
+.mat{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:800px){.mat{grid-template-columns:1.3fr 1fr}}
+.mat>div{position:relative;border-radius:28px;overflow:hidden;min-height:280px;display:flex;align-items:flex-end;padding:20px}
+.mat .glass{display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(255,251,245,.28);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.4);margin:0 auto}
+.mat .glass span{padding:9px 20px;border-radius:99px;font-size:14px;color:#fff;font-weight:500}
+.mat .glass span:first-child{background:rgba(255,255,255,.32)}
+.mat .cap{position:absolute;top:16px;left:16px;padding:5px 12px;border-radius:99px;background:rgba(21,14,10,.65);backdrop-filter:blur(8px);font-size:12px}
+.mat .pl{display:flex;flex-wrap:wrap;gap:8px;margin:auto}
+.mat .pl span{padding:10px 20px;border-radius:99px;background:var(--cream);color:#3A2619;font-size:14px;font-weight:500;box-shadow:0 2px 0 rgba(110,67,48,.12)}
+.mat .pl span.s{background:var(--cocoa);color:#fff}
+.mq{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq .tr{display:flex;gap:28px;width:max-content;animation:mq 50s linear infinite}
+.mq:hover .tr{animation-play-state:paused}
+.mq img{width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.4))}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mq .tr{animation:none}}
+.mo{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.mo{grid-template-columns:repeat(4,1fr)}}
+.mo>div{border-radius:24px;border:1px solid var(--line);background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.mo .st{height:170px;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.18)}
+.mo .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 2px}
+.mo .hd b{font-weight:500;font-size:15px}
+.mo .hd button{font-size:12px;color:var(--sage);padding:4px 10px;border:1px solid var(--line);border-radius:99px}
+.mo p.d{padding:0 18px 18px;font-size:13px;color:var(--ink2)}
+.tw2{font-size:14px;line-height:1.5;color:var(--ink)}
+.tw2 span{opacity:0;transition:opacity .4s}.tw2 span.on{opacity:1}
+.tlm{position:relative;height:110px;width:170px}
+.tlm .ln2{position:absolute;left:5px;top:5px;width:2px;height:0;background:var(--sage);transition:height 1.4s linear}
+.tlm.go .ln2{height:100px}
+.tlm .dt{position:absolute;left:0;width:12px;height:12px;border-radius:50%;background:var(--panel2);border:2px solid var(--ink3);transition:.4s}
+.tlm.go .dt{background:var(--sage);border-color:var(--sage)}
+.tlm .tlb{position:absolute;left:24px;font-size:13px;line-height:12px}
+.mph{padding:10px 16px;border-radius:18px 18px 4px 18px;background:var(--cocoa);color:#fff;font-size:13px;transition:.6s var(--ease)}
+.mph.sent{border-radius:18px 18px 18px 4px;background:var(--sage-d);transform:translateX(-14px) scale(.96)}
+.rds{display:grid;gap:8px;width:100%}
+.rds div{padding:10px 12px;border-radius:12px;background:var(--cream);color:#3A2619;font-size:12.5px;transition:.6s var(--ease)}
+.rds.go div:nth-child(2){opacity:.25;transform:scale(.96)}
+.rds.go div:first-child{box-shadow:0 0 0 2px var(--sage-d)}
+.prs{padding:12px 28px;border-radius:99px;background:var(--cocoa);color:#fff;font-weight:500;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.prs:active{transform:scale(.88)}
+.a11y{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.a11y{grid-template-columns:repeat(5,1fr)}}
+.a11y div{padding:20px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.a11y svg{width:26px;height:26px;stroke:var(--sage);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.a11y b{display:block;font-size:15px;font-weight:500}.a11y span{font-size:12.5px;color:var(--ink2);line-height:1.4;display:block;margin-top:4px}
+
+/* ---------- metrics ---------- */
+.ns{padding:clamp(28px,5vw,64px);border-radius:32px;background:linear-gradient(135deg,var(--cocoa),#3b2418);position:relative;overflow:hidden}
+.ns::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(127,168,128,.45),transparent 70%)}
+.ns small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.ns h3{font-size:clamp(34px,6vw,84px);font-weight:200;letter-spacing:-.04em;line-height:1;margin:14px 0 24px;position:relative;z-index:1}
+html.zh .ns h3{font-weight:300;letter-spacing:-.02em}
+.frac{display:inline-flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:clamp(14px,1.5vw,18px);position:relative;z-index:1}
+.frac i{font-style:normal;padding:8px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.3)}
+.frac b{font-size:28px;font-weight:200;color:var(--amber)}
+.mts{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:16px}
+@media(min-width:900px){.mts{grid-template-columns:repeat(4,1fr)}}
+.mt{padding:22px 20px;border-radius:22px;border:1px solid var(--line);background:var(--panel)}
+.mt small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+.mt b{display:block;font-size:clamp(28px,3.4vw,44px);font-weight:200;letter-spacing:-.03em;margin:8px 0 2px}
+.mt p{font-size:13px;color:var(--ink2);line-height:1.4}
+.deliv{display:grid;gap:28px 20px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.deliv{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- end ---------- */
+.learn{display:grid;gap:0;border-top:1px solid var(--line)}
+.learn div{display:grid;grid-template-columns:48px 1fr;gap:6px 16px;padding:22px 0;border-bottom:1px solid var(--line)}
+@media(min-width:800px){.learn div{grid-template-columns:56px 1fr 1.2fr;align-items:baseline}}
+.learn span{color:var(--sage);font-size:14px}
+.learn b{font-size:clamp(18px,2vw,26px);font-weight:300;letter-spacing:-.01em}
+html.zh .learn b{font-weight:400}
+.learn p{font-size:14px;color:var(--ink2);grid-column:2}
+@media(min-width:800px){.learn p{grid-column:auto}}
+.next{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:800px){.next{grid-template-columns:repeat(3,1fr)}}
+.next div{padding:22px;border-radius:20px;border:1px solid var(--line);font-size:14.5px;color:var(--ink2);line-height:1.5}
+.next div::before{content:"→";display:block;color:var(--sage);margin-bottom:8px}
+.photos{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:800px){.photos{grid-template-columns:1fr 1fr}}
+.photos figure{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos figcaption{position:absolute;left:14px;bottom:14px;padding:5px 12px;border-radius:99px;background:rgba(21,14,10,.7);backdrop-filter:blur(8px);font-size:12px}
+.thanks{margin-top:clamp(72px,10vw,140px);text-align:center;font-size:clamp(64px,16vw,220px);font-weight:200;letter-spacing:-.06em;line-height:1;background:linear-gradient(180deg,var(--ink),transparent 130%);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{padding:36px var(--pad) 48px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;color:var(--ink2);font-size:14px;border-top:1px solid var(--line)}
+footer button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;font-size:13px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,6,4,.92);backdrop-filter:blur(10px);display:none;place-items:center;padding:24px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-height:92vh;max-width:94vw;border-radius:20px}
+
+/* ============ type system shared with the main portfolio ============ */
+body{font-feature-settings:"ss01"}
+p,li,dd,figcaption,.lede,.k,.a11y span,.pat span,.bac span,.tx p,.tl p,.stat p,.mt p,.cut p,.pr p,.insc p,.iac p{text-wrap:balance}
+.u.nb{white-space:nowrap}
+.u{display:inline-block;text-wrap:balance}
+/* serif display */
+.hero h1,.h,.big,.one,.ns h3,.thanks,.stat b,.mt b,.insc .n,.lad b,.learn b,.scene .tx h3,.ringc text,.ring2 text,.insc h3,.step .b{font-family:var(--serif);font-weight:400}
+.hero h1{font-size:clamp(84px,17vw,248px);line-height:.88;letter-spacing:-.03em;margin:14px 0 22px}
+h2.h{font-size:clamp(36px,5.6vw,80px);line-height:1.04;letter-spacing:-.015em;font-weight:400;max-width:18em}
+html.zh h2.h{font-size:clamp(30px,4.6vw,62px);line-height:1.22;letter-spacing:0;font-weight:500;max-width:17em}
+.big{font-size:clamp(40px,7.4vw,112px);line-height:1;letter-spacing:-.02em;font-weight:400}
+html.zh .big{font-size:clamp(34px,6vw,88px);line-height:1.15;letter-spacing:0;font-weight:500}
+.one{font-size:clamp(30px,4.6vw,64px);line-height:1.1;letter-spacing:-.01em;max-width:22em;font-weight:400}
+html.zh .one{font-size:clamp(26px,4vw,52px);line-height:1.3;letter-spacing:0;font-weight:500}
+.ns h3{font-size:clamp(40px,7vw,96px);letter-spacing:-.02em;font-weight:400}
+html.zh .ns h3{font-weight:500;letter-spacing:0}
+.thanks{font-size:clamp(72px,18vw,260px);letter-spacing:-.03em;font-weight:400}
+html:not(.zh) .thanks{font-style:italic}
+html.zh .thanks{font-weight:500;letter-spacing:0}
+.stat b{font-size:clamp(52px,6.6vw,96px);letter-spacing:-.02em;font-weight:400}
+.mt b{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.01em;font-weight:400}
+.insc h3{font-size:26px;letter-spacing:0}.insc .n{font-size:52px}
+html.zh .insc h3,html.zh .learn b,html.zh .scene .tx h3{font-weight:500}
+.learn b{font-size:clamp(22px,2.4vw,32px);letter-spacing:0}
+.scene .tx h3{font-size:28px;letter-spacing:0;line-height:1.15}
+.hero .sub{font-weight:300;max-width:30ch}
+.pull{font-size:clamp(20px,2.4vw,30px);font-weight:300;line-height:1.3;max-width:24em;text-wrap:balance}
+.lede{max-width:52ch}
+/* mono labels */
+.k,.top,.eyebrow,.meta span,.map .ax,.tl small,.mt small,.sev,.hmw span,.ns small,.cue,.scene .tx small,.per dt,.ctrls span,.ba .t,.vs .r:first-child{font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+html.zh .k,html.zh .top,html.zh .eyebrow,html.zh .meta span,html.zh .map .ax,html.zh .tl small,html.zh .mt small,html.zh .hmw span,html.zh .ns small,html.zh .per dt{letter-spacing:.06em}
+.eyebrow{white-space:normal;letter-spacing:.14em}
+/* things that must never break */
+.chip,.opts button,.lang button,.ctrls button,.mo .hd button,.tl b,.legend span,.sev span,.moods span,.pl span,.glass span,.node h3,.lad b,.mt small,.stat b,.mt b,.frac b,.hcol small b{white-space:nowrap}
+.frac i{white-space:normal}
+.per .hd b,.per .hd small,.cut h4,.pat b,.pr h4,.a11y b{text-wrap:balance}
+@media(max-width:520px){.mo{grid-template-columns:1fr}.tlm{width:150px}}
+@media(max-width:560px){.chip{padding:6px 12px;font-size:13px}.lad{grid-template-columns:48px 1fr;gap:12px;padding:16px}}
+
+/* ---- type: same family as the resume PDFs (Carlito / Noto Sans SC) ---- */
+body{font-size:17px}
+h2.h,html.zh h2.h{font-weight:700}
+.hero h1,.h,.big,.one,.ns h3,.thanks,.insc h3,.learn b,.scene .tx h3,html.zh .h,html.zh .big,html.zh .one,html.zh .ns h3,html.zh .thanks,html.zh .insc h3,html.zh .learn b,html.zh .scene .tx h3{font-weight:700}
+.hero h1{font-size:clamp(64px,13vw,190px);line-height:.92;letter-spacing:-.035em}
+h2.h{font-size:clamp(30px,4.4vw,62px);line-height:1.06;letter-spacing:-.03em}
+html.zh h2.h{font-size:clamp(28px,3.9vw,56px);line-height:1.2;letter-spacing:0}
+.big{font-size:clamp(34px,6vw,92px);letter-spacing:-.03em}
+html.zh .big{font-size:clamp(30px,5vw,76px)}
+.one{font-size:clamp(26px,3.8vw,52px);letter-spacing:-.02em}
+html.zh .one{font-size:clamp(24px,3.4vw,46px)}
+.ns h3{font-size:clamp(34px,5.6vw,78px);letter-spacing:-.03em}
+.thanks{font-size:clamp(60px,14vw,210px);letter-spacing:-.04em;font-style:normal!important}
+.stat b{font-weight:400;font-size:clamp(44px,5.6vw,80px)}
+.mt b,.insc .n,.lad b{font-weight:400}
+.insc h3{font-size:24px}.learn b{font-size:clamp(20px,2.1vw,28px)}.scene .tx h3{font-size:24px}
+.k,.top,.eyebrow,.meta span,.map .ax,.tl small,.mt small,.sev,.hmw span,.ns small,.cue,.scene .tx small,.per dt,.ctrls span,.ba .t,.vs .r:first-child{font-weight:700;font-size:12px}
+.bar .w i{font-size:18px}
+
+/* ===================== fixed-size system (does not scale with the window) ===================== */
+:root{--pad:40px;--max:1040px}
+body{font-size:15px;line-height:1.6}
+.slide{padding:88px var(--pad) 72px}
+.top{margin-bottom:40px}
+.sec{margin-top:64px}
+.g2{gap:48px}
+h2.h,html.zh h2.h{font-size:38px;line-height:1.15;letter-spacing:-.02em;max-width:20em;font-weight:700}
+html.zh h2.h{letter-spacing:0;font-weight:400;line-height:1.3;font-size:34px}
+.lede{font-size:16px;max-width:48ch;margin-top:16px}
+.hero{min-height:0;padding-top:96px;padding-bottom:40px}
+.hero h1{font-size:96px;line-height:.95;letter-spacing:-.04em;margin:12px 0 18px}
+.hero .sub{display:block;font-size:20px;max-width:26ch}
+.meta{margin-top:36px}
+.stage{height:440px}
+.stage .ph{--pw:170px}.stage .p2{--pw:200px}
+.stage .podo{width:110px}
+.loop{margin-top:40px}.node h3{font-size:18px}.node .c{width:96px;height:96px}.node .c img{width:68px}.loop::before,.loop::after{top:48px}
+.stats{margin-top:48px;padding-top:32px;gap:24px 20px}
+.stat b{font-size:52px;font-weight:400}.stat p{font-size:13px}
+.big{font-size:52px;line-height:1.08;letter-spacing:-.03em;font-weight:700}
+html.zh .big{font-size:44px;font-weight:400;letter-spacing:0;line-height:1.25}
+.one{font-size:32px;line-height:1.2;letter-spacing:-.02em;font-weight:700;max-width:24em}
+html.zh .one{font-size:28px;font-weight:400;letter-spacing:0;line-height:1.35}
+.rings{gap:28px}.ringc svg{max-width:150px}
+.hmw{margin-top:48px;padding:30px;border-radius:24px}.hmw p{font-size:21px;max-width:40ch}
+.pull{font-size:21px;line-height:1.35;max-width:28em}
+.ns{padding:36px;border-radius:26px}.ns h3,html.zh .ns h3{font-size:48px;margin:10px 0 18px}html.zh .ns h3{font-weight:400}
+.frac{font-size:15px}
+.mt b{font-size:30px}.mt{padding:18px 16px}
+.insc{min-height:0;padding:22px}.insc .n{font-size:40px}.insc h3{font-size:20px}
+.learn b{font-size:21px}.learn div{padding:18px 0}
+.scene .tx h3{font-size:21px}.scene .tx{width:224px}.scene .ph{--pw:190px}
+.rail{gap:56px}
+.play{gap:32px;padding:26px;border-radius:26px}
+.bag{gap:32px}.ba{--pw:220px}
+.res{gap:40px}
+.hf{gap:24px}
+.sw div{aspect-ratio:3/3.2;padding:14px}
+.mo .st{height:150px}
+.thanks{font-size:120px;margin-top:80px;letter-spacing:-.04em}
+.tlm{width:170px}.tlm .tlb{color:var(--ink);font-size:13px}
+.tl{gap:20px 14px}
+/* Chinese: one regular-weight sans everywhere */
+html.zh h1,html.zh h2,html.zh h3,html.zh h4,html.zh b,html.zh strong,html.zh .hero h1,html.zh .thanks,html.zh .stat b,html.zh .mt b,html.zh .insc h3,html.zh .learn b,html.zh .scene .tx h3,html.zh .k,html.zh .top,html.zh .eyebrow,html.zh .meta span,html.zh .map .ax,html.zh .tl small,html.zh .mt small,html.zh .hmw span,html.zh .ns small,html.zh .scene .tx small,html.zh .per dt,html.zh .bar .w{font-weight:400}
+html.zh .node h3,html.zh .cut h4,html.zh .pr h4,html.zh .pat b,html.zh .a11y b,html.zh .bac b,html.zh .step h4{font-weight:500}
+html.zh .hero h1{font-size:76px}
+/* axis label "通用/generic" must read upright in Chinese */
+html.zh .map .ax.l{rotate:0}
+@media(max-width:820px){
+  :root{--pad:20px}
+  body{font-size:15px}
+  .slide{padding:64px var(--pad) 52px}
+  .top{margin-bottom:28px}.sec{margin-top:44px}.g2{gap:28px}
+  h2.h{font-size:28px}html.zh h2.h{font-size:26px}
+  .lede{font-size:15px}
+  .hero h1{font-size:64px}html.zh .hero h1{font-size:54px}
+  .hero .sub{font-size:17px}
+  .stage{height:340px}.stage .ph{--pw:120px}.stage .p2{--pw:146px}.stage .podo{width:80px}
+  .stat b{font-size:40px}
+  .big{font-size:36px}html.zh .big{font-size:32px}
+  .one{font-size:26px}html.zh .one{font-size:24px}
+  .hmw{padding:22px}.hmw p{font-size:18px}
+  .pull{font-size:18px}
+  .ns{padding:24px}.ns h3,html.zh .ns h3{font-size:34px}
+  .mt b{font-size:26px}
+  .scene .ph{--pw:160px}.scene .tx{width:190px}.rail{gap:36px}
+  .play{padding:16px}
+  .thanks{font-size:72px;margin-top:56px}
+  .ba{--pw:200px}
+  .node .c{width:80px;height:80px}.node .c img{width:56px}
+}
+
+/* Chinese: let a line run as long as the container allows, so nothing breaks when it fits */
+html.zh .lede,html.zh .hmw p,html.zh .stat p,html.zh .pull,html.zh .one,html.zh .big,html.zh h2.h{max-width:none}
+.pr{padding:22px 16px}
+
+/* ===================== spacing rhythm: one scale for every chapter ===================== */
+:root{--bg2:#1A110D}
+.slide{padding:56px var(--pad) 48px}
+.slide .in>:last-child{margin-bottom:0}
+.top{margin-bottom:28px}
+.sec{margin-top:44px}
+.g2{gap:40px}
+.hero{padding-top:88px;padding-bottom:40px}
+.cue{display:none}
+.meta{margin-top:28px}
+.loop{margin-top:32px}
+.stats{margin-top:36px;padding-top:24px}
+.hmw{margin-top:36px}
+.thanks{margin-top:48px}
+.bridge-gap{margin-top:0}
+/* neighbouring dark chapters blend: no hard edge between them */
+.slide.dark{background:radial-gradient(60% 50% at 88% 0%,rgba(127,168,128,.12),transparent 70%),var(--bg)}
+.slide.dark2{background:radial-gradient(55% 45% at 10% 0%,rgba(235,184,121,.07),transparent 70%),var(--bg2)}
+@media(max-width:820px){
+  .slide{padding:44px var(--pad) 40px}
+  .top{margin-bottom:22px}.sec{margin-top:36px}.g2{gap:28px}
+  .hero{padding-top:76px;padding-bottom:28px}
+  .stats{margin-top:28px;padding-top:20px}.hmw{margin-top:28px}.thanks{margin-top:40px}
+}
+
+/* Latin runs inside Chinese text use the English version's weight and spacing */
+.hero h1,h2.h,.big,.one,.ns h3,.thanks,.insc h3,.learn b,.scene .tx h3{--fw:700}
+.hero h1{--ls:-.035em}h2.h,.one{--ls:-.02em}.big,.ns h3{--ls:-.03em}.thanks{--ls:-.04em}
+.k,.top,.eyebrow,.meta span,.map .ax,.tl small,.mt small,.sev,.hmw span,.ns small,.cue,.scene .tx small,.per dt,.ba .t,.vs .r:first-child{--fw:700;--ls:.12em}
+.stat b,.mt b{--fw:400}
+html.zh lat{font-weight:var(--fw,inherit);letter-spacing:var(--ls,inherit)}
+@media(min-width:821px){.eyebrow{white-space:nowrap}}
+.eyebrow{display:block}
+</style>
+</head><body>
+<span class="prog" id="prog"></span>
+<div class="bar"><a class="w" href="https://katherine0292.github.io/portfolio/" aria-label="Back to portfolio">← Katherine Lin <i>portfolio</i></a><span class="sp"></span><div class="lang" role="group" aria-label="Language"><button id="l-zh" aria-pressed="false">中</button><button id="l-en" aria-pressed="true">EN</button></div></div>
+<nav class="dots" id="dots" aria-label="Chapters"></nav>
+
+<!-- 00 HERO -->
+<section class="slide dark hero" id="hero" data-nav="Intro|概览">
+  <div class="in">
+    <div>
+      <p class="eyebrow rv" data-t="Apple Foundation Program · Sydney 2026|Apple Foundation Program · 悉尼 2026"></p>
+      <h1 class="rv" style="--d:.08s">CircleU</h1>
+      <p class="sub rv" style="--d:.16s" data-t="Prepare for the conversation that's hard to start.|帮用户准备¦一次难开口的对话"></p>
+      <div class="meta rv" style="--d:.24s">
+        <div><span data-t="Role|角色"></span><p data-t="Product lead · AI product &amp; UX design<br>SwiftUI core-screen development|产品负责人 · AI 产品与 UX 设计<br>SwiftUI 核心界面开发"></p></div>
+        <div><span data-t="Timeline|周期"></span><p data-t="May – Nov 2026<br>3 versions|2026.05 – 11<br>3 个版本"></p></div>
+        <div><span data-t="Team|团队"></span><p data-t="Apple Foundation Program team<br>Mentored by Apple engineers|Apple Foundation Program 团队<br>Apple 技术导师指导"></p></div>
+        <div><span data-t="Platform|平台"></span><p data-t="iPhone · SwiftUI<br>On-device Apple Intelligence|iPhone · SwiftUI<br>端侧 Apple Intelligence"></p></div>
+      </div>
+    </div>
+    <div class="stage rv" style="--d:.2s">
+      <figure class="ph p1" data-zoom="img/shot/04-write.jpg"><img src="img/shot/04-write.jpg" alt="Write screen" fetchpriority="high"></figure>
+      <figure class="ph p2" data-zoom="img/shot/12-talk-readings.jpg"><img src="img/shot/12-talk-readings.jpg" alt="Two readings of a reply" fetchpriority="high"></figure>
+      <figure class="ph p3" data-zoom="img/shot/07-reflection.jpg"><img src="img/shot/07-reflection.jpg" alt="Reflection screen" fetchpriority="high"></figure>
+      <img class="podo" src="img/podo/Welcome.png" alt="">
+    </div>
+  </div>
+  <span class="cue">Scroll</span>
+</section>
+
+<!-- 01 OVERVIEW -->
+<section class="slide dark2" id="overview" data-nav="Overview|概览">
+  <div class="in">
+    <div class="top"><b data-t="01 — Overview|01 — 概览"></b><span>01 / 11</span></div>
+    <h2 class="h rv" data-t="One hard moment, one closed loop|把一次难开口，变成一个闭环"></h2>
+    <p class="lede rv" data-t="For 18–25-year-olds. Write what happened, get a reflection on the phone, choose how to say it — then record how it went. Nothing leaves the device.|面向 18–25 岁的年轻人：写下发生了什么，在手机上得到反思，选好怎么说，再记录结果。内容不离开手机。"></p>
+    <div class="loop rv" id="loop">
+      <div class="node"><div class="c"><img src="img/podo/Writing.png" alt=""></div><h3 data-t="Write|写下"></h3><p data-t="what happened|发生了什么"></p></div>
+      <div class="node"><div class="c"><img src="img/podo/Thoughtful.png" alt=""></div><h3 data-t="Reflect|反思"></h3><p data-t="on-device AI|端侧 AI"></p></div>
+      <div class="node"><div class="c"><img src="img/podo/Practising.png" alt=""></div><h3 data-t="Talk|表达"></h3><p data-t="in your own tone|用自己的语气"></p></div>
+      <div class="node"><div class="c"><img src="img/podo/Heart.png" alt=""></div><h3 data-t="How did it go?|后来怎么样"></h3><p data-t="close the loop|回看结果"></p></div>
+    </div>
+    <div class="chips rv" style="margin-top:36px">
+      <span class="chip s" data-t="My scope|我负责"></span>
+      <span class="chip" data-t="Product definition &amp; research|产品定义与研究"></span>
+      <span class="chip" data-t="MVP scope|MVP 范围"></span>
+      <span class="chip" data-t="AI: cloud → on-device|AI：云端 → 端侧"></span>
+      <span class="chip" data-t="AI interaction &amp; visual|AI 交互与视觉"></span>
+      <span class="chip" data-t="SwiftUI core screens|SwiftUI 核心界面开发"></span>
+      <span class="chip" data-t="Usability tests &amp; 4 evaluations|可用性测试与 4 轮评估"></span>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b data-n="20">0</b><p data-t="survey respondents, plus 3 interviews|份问卷，另有 3 场访谈"></p></div>
+      <div class="stat"><b data-n="37">0</b><p data-t="usability issues from 4 evaluation rounds|个可用性问题，来自 4 轮评估"></p></div>
+      <div class="stat"><b>9<small>/10</small></b><p data-t="reflection task completion, up from 6/10|反思任务完成率，由 6/10 提升"></p></div>
+      <div class="stat"><b data-n="0">0</b><p data-t="journal text uploaded; AI runs on the phone|日记内容被上传，AI 全在手机上运行"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section class="slide light" id="problem" data-nav="Problem|问题">
+  <div class="in">
+    <div class="top"><b data-t="02 — Background &amp; problem|02 — 背景与问题"></b><span>02 / 11</span></div>
+    <p class="big rv" data-t="Having a thought ≠ having the words|有想法 ≠ 有合适的说法"></p>
+    <p class="lede rv" data-t="Survey of 20 people aged 18–25, plus 3 interviews incl. international students. Fear of being judged is the main reason.|对 20 位 18–25 岁年轻人问卷、访谈 3 人（含国际学生）。主要原因是担心被评判。"></p>
+    <div class="rings sec rv" id="rings">
+      <div class="ringc" style="--v:.95"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="46"/><circle class="fg" cx="60" cy="60" r="46"/><text x="60" y="70">19<tspan font-size="16" dx="2">/20</tspan></text></svg><p data-t="have held something back|有话没说出口"></p></div>
+      <div class="ringc" style="--v:.75"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="46"/><circle class="fg" cx="60" cy="60" r="46"/><text x="60" y="70">15<tspan font-size="16" dx="2">/20</tspan></text></svg><p data-t="say work is the hardest place|职场最难开口"></p></div>
+      <div class="ringc" style="--v:.65"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="46"/><circle class="fg" cx="60" cy="60" r="46"/><text x="60" y="70">13<tspan font-size="16" dx="2">/20</tspan></text></svg><p data-t="rewrite messages before sending|发送前反复修改"></p></div>
+    </div>
+    <div class="sec g2">
+      <div class="rv">
+        <span class="k" data-t="Where existing products stop|现有产品停在哪里"></span>
+        <p class="pull" data-t="They log feelings, coach speeches, or rewrite text. None prepares you for one specific person.|它们记录情绪、训练演讲或改写文字，没有一个帮你准备面对某个具体的人。"></p>
+      </div>
+      <div class="map rv" role="img" aria-label="Positioning map">
+        <span class="ax t" data-t="prepares what to say|帮你准备怎么说"></span><span class="ax b" data-t="records only|只记录"></span>
+        <span class="ax l" data-t="generic|通用"></span><span class="ax r" data-t="one specific person|某个具体的人"></span>
+        <div class="d" style="--x:22%;--y:78%"><i></i>Finch</div>
+        <div class="d" style="--x:30%;--y:28%"><i></i>Yoodli</div>
+        <div class="d" style="--x:36%;--y:50%"><i></i>ChatGPT</div>
+        <div class="d me" style="--x:76%;--y:24%"><i></i>CircleU</div>
+      </div>
+    </div>
+    <p class="rv" style="margin-top:14px;font-size:12px;color:var(--ink3);text-align:right" data-t="Illustrative positioning from my competitor analysis|示意图：基于我的竞品分析"></p>
+    <div class="hmw rv" style="margin-top:32px"><span>How might we</span><p data-t="How might we help newcomers aged&nbsp;18–25 sort out their thoughts around a hard conversation — and say it their own way?|如何帮助刚进入新环境的 18–25 岁年轻人，在困难对话前后理清想法，并用自己的方式表达？"></p></div>
+  </div>
+</section>
+
+<!-- 03 RESEARCH -->
+<section class="slide dark" id="research" data-nav="Research|用户研究">
+  <div class="in">
+    <div class="top"><b data-t="03 — User research|03 — 用户研究"></b><span>03 / 11</span></div>
+    <h2 class="h rv" data-t="People don't need more ideas. They need a way to say them|用户需要的不是¦更多想法，¦而是合适的表达方式"></h2>
+    <p class="lede rv" data-t="20 surveys · 3 semi-structured interviews · desk research · competitor analysis (Finch, Yoodli)|20 份问卷 · 3 场半结构化访谈 · 桌面研究 · 竞品分析（Finch、Yoodli）"></p>
+    <div class="ins sec">
+      <div class="insc rv"><span class="n">01</span><h3 data-t="Fear of judgement|担心被评判"></h3><p data-t="People stay silent rather than risk saying it wrong.|宁可不说，也怕说错。"></p><div class="to" data-t="No scoring, no lecturing, every step skippable|不打分、不说教、每步可跳过"></div></div>
+      <div class="insc rv" style="--d:.1s"><span class="n">02</span><h3 data-t="They already rewrite|已经在自己改写"></h3><p data-t="13 of 20 rework a message before sending.|13/20 发送前反复修改。"></p><div class="to" data-t="AI adjusts tone only; it never supplies the content|AI 只调语气，不替人想内容"></div></div>
+      <div class="insc rv" style="--d:.2s"><span class="n">03</span><h3 data-t="No app dependence|不想依赖 App"></h3><p data-t="They want to speak up without the app someday.|希望以后不靠 App 也能表达。"></p><div class="to" data-t="Content stays theirs; log “I said it”|内容由用户决定，记录“我说出口了”"></div></div>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="Personas · 3 of 5|用户画像 · 5 取 3"></span>
+      <div class="pers">
+        <div class="per rv"><div class="hd"><img src="img/podo/f-Worried.png" alt=""><div><b>Daniel</b><small data-t="23 · social-work student|23 岁 · 社工专业学生"></small></div></div><dl><div><dt data-t="Pain|困难"></dt><dd data-t="Afraid of being judged; stops after an interruption|怕说错被评判，被打断就不再说"></dd></div><div class="help"><dt data-t="How CircleU helps|CircleU 怎么帮"></dt><dd data-t="Write first, then prepare one opening line|先写下来，再备一句开场"></dd></div></dl></div>
+        <div class="per rv" style="--d:.1s"><div class="hd"><img src="img/podo/f-Overloaded.png" alt=""><div><b>James</b><small data-t="24 · student &amp; barista|24 岁 · 大学生、兼职咖啡师"></small></div></div><dl><div><dt data-t="Pain|困难"></dt><dd data-t="Rewrites until the message says nothing|反复改写，最后发出的话没有内容"></dd></div><div class="help"><dt data-t="How CircleU helps|CircleU 怎么帮"></dt><dd data-t="Three tones, several wordings, meaning intact|3 种语气、多种写法，本意不丢"></dd></div></dl></div>
+        <div class="per rv" style="--d:.2s"><div class="hd"><img src="img/podo/f-Frustrated.png" alt=""><div><b>Sofia</b><small data-t="23 · graduate job-seeker|23 岁 · 应届毕业生"></small></div></div><dl><div><dt data-t="Pain|困难"></dt><dd data-t="Nerves at the key moment; says less than she is|关键时刻紧张，说得比真实水平低"></dd></div><div class="help"><dt data-t="How CircleU helps|CircleU 怎么帮"></dt><dd data-t="Prepare wording ahead, log how it went|提前备好措辞，说完记录结果"></dd></div></dl></div>
+      </div>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="Research boards (Miro)|研究看板（Miro）"></span>
+      <div class="boards rv">
+        <figure data-zoom="img/board2/r-visual.jpg"><img src="img/board2/r-visual.jpg" alt="" loading="lazy"><figcaption data-t="Problem · evidence · direction|问题 · 证据 · 方向"></figcaption></figure>
+        <figure data-zoom="img/board2/r-summary.jpg"><img src="img/board2/r-summary.jpg" alt="" loading="lazy"><figcaption data-t="Surveys &amp; interviews|问卷与访谈"></figcaption></figure>
+        <figure data-zoom="img/board2/r-synth.jpg"><img src="img/board2/r-synth.jpg" alt="" loading="lazy"><figcaption data-t="Synthesis|综合结论"></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 STRATEGY -->
+<section class="slide dark2" id="strategy" data-nav="Strategy|产品策略">
+  <div class="in">
+    <div class="top"><b data-t="04 — Product strategy|04 — 产品策略"></b><span>04 / 11</span></div>
+    <h2 class="h rv" data-t="Decide what not to build first|先确定不做什么"></h2>
+    <p class="one sec rv" style="margin-top:40px" data-t="Write down a hard moment. <em>Understand it.</em> Say what you mean|写下难开口的时刻。<em>理解它。</em>说出你的本意"></p>
+    <div class="sec g2 w" style="align-items:start">
+      <div class="rv"><p class="lede" style="margin:0" data-t="v1 proved the need but had too many features and an account wall. From v2 on, one thread: Write → Reflect → Talk.|v1 验证了需求，但功能太多、需先注册。v2 起收窄为一条主线：记录 → 反思 → 表达。"></p></div>
+      <div class="ladder rv">
+        <div class="lad p0"><b>P0</b><div class="chips"><span class="chip" data-t="Text &amp; voice entry|文字与语音记录"></span><span class="chip" data-t="AI reflection|AI 反思"></span><span class="chip" data-t="Wording ideas|措辞建议"></span><span class="chip" data-t="Local storage|本地存储"></span></div></div>
+        <div class="lad"><b>P1</b><div class="chips"><span class="chip" data-t="Tags|标签"></span><span class="chip" data-t="Search &amp; calendar|搜索与日历"></span><span class="chip" data-t="Export / delete all|导出 / 一键删除"></span></div></div>
+        <div class="lad"><b>P2</b><div class="chips"><span class="chip" data-t="Reading their reply|理解对方回复"></span><span class="chip" data-t="Outcome log|结果记录"></span><span class="chip" data-t="Guided tour|新手引导"></span></div></div>
+        <div class="lad no"><b>—</b><div class="chips"><span class="chip" data-t="Community|社区"></span><span class="chip" data-t="Points|积分"></span><span class="chip" data-t="Cloud sync|云同步"></span><span class="chip" data-t="Cloud AI|云端 AI"></span></div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="What I cut — and why|删掉的功能与原因"></span>
+      <div class="cuts">
+        <div class="cut rv"><h4 data-t="Community|社区"></h4><p data-t="The goal is one specific moment, not socialising.|目标是处理一件具体的事，不是社交。"></p></div>
+        <div class="cut rv" style="--d:.06s"><h4 data-t="Points &amp; levels|积分与等级"></h4><p data-t="External rewards contradict building one's own confidence.|外部奖励与“建立自己的信心”相矛盾。"></p></div>
+        <div class="cut rv" style="--d:.12s"><h4 data-t="Forced sign-up|强制注册"></h4><p data-t="First step is writing. Log in is for old data only.|第一步应是写。登录只留给找回旧数据。"></p></div>
+        <div class="cut rv" style="--d:.18s"><h4 data-t="Cloud AI|云端 AI"></h4><p data-t="Journals are sensitive; privacy beats generation quality.|日记很敏感，隐私重于生成质量。"></p></div>
+        <div class="cut rv" style="--d:.24s"><h4 data-t="Simulated replies|模拟对方回复"></h4><p data-t="AI shouldn't invent what someone else says.|AI 不该编造别人的话。"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PROTOTYPE -->
+<section class="slide dark" id="proto" data-nav="Prototype|原型演示">
+  <div class="in">
+    <div class="top"><b data-t="05 — Prototype|05 — 原型演示"></b><span>05 / 11</span></div>
+    <h2 class="h rv" data-t="Write → Reflect → Talk → Say it → Look back|记录 → 反思 → 准备 → 说出口 → 回看"></h2>
+    <p class="lede rv" data-t="Drag or use the arrows. Tap a screen to enlarge. iPhone 17 Pro Simulator, fictional content.|拖动或用箭头切换，点击截图放大。iPhone 17 Pro 模拟器，内容为虚构示例。"></p>
+  </div>
+  <div class="in sec" style="max-width:none;padding:0">
+    <div class="railw"><div class="rail" id="rail"></div></div>
+    <div class="ctrls" style="padding:0 0;max-width:var(--max);margin:0 auto"><button id="rl" aria-label="Previous">←</button><button id="rr" aria-label="Next">→</button><span id="rc"></span></div>
+  </div>
+</section>
+
+<!-- 06 AI DECISIONS -->
+<section class="slide dark2" id="ai" data-nav="AI decisions|AI 决策">
+  <div class="in">
+    <div class="top"><b data-t="06 — AI product decisions|06 — AI 产品决策"></b><span>06 / 11</span></div>
+    <h2 class="h rv" data-t="AI suggests. The person decides|AI 负责建议，用户负责决定"></h2>
+    <p class="lede rv" data-t="Journals are sensitive, so privacy and availability come before generation quality.|日记是敏感数据，隐私和可用性优先于生成质量。"></p>
+    <div class="sec g2 w" style="align-items:start">
+      <div class="rv">
+        <span class="k" data-t="Cloud → on-device|从云端改为端侧"></span>
+        <div class="vs">
+          <div class="r"><span></span><span>Gemini (v1)</span><span>Foundation Models (v2+)</span></div>
+          <div class="r"><span data-t="Privacy|隐私"></span><span class="no" data-t="Entries uploaded|日记会上传"></span><span class="yes" data-t="All on the phone|全在手机上"></span></div>
+          <div class="r"><span data-t="Cost|成本"></span><span class="no" data-t="Pay per call|按次收费"></span><span class="yes" data-t="No extra cost|无额外费用"></span></div>
+          <div class="r"><span data-t="Offline|离线"></span><span class="no" data-t="Needs network|需要联网"></span><span class="yes" data-t="Works offline*|可离线*"></span></div>
+          <div class="r"><span data-t="Capability|能力"></span><span class="yes" data-t="Stronger|更强"></span><span class="no" data-t="Weaker → constrain prompts|较弱 → 约束提示词"></span></div>
+          <div class="r"><span data-t="Upkeep|维护"></span><span class="no" data-t="Model retired (Gemini 1.5)|模型下线风险"></span><span class="yes" data-t="Ships with iOS|随 iOS 更新"></span></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink3);margin-top:12px" data-t="*On supported devices. I proposed and drove the move; the team's engineering lead implemented it.|*需支持的机型。方案由我提出并推动，迁移由团队工程负责人实现。"></p>
+      </div>
+      <div class="rv">
+        <span class="k" data-t="Call &amp; fallback flow|调用与降级流程"></span>
+        <div class="chain" id="chain">
+          <div class="step on" data-l="gate"><div class="b">0</div><div><h4 data-t="Too little text → no AI call|内容太少 → 不调用 AI"></h4><p data-t="Under 3 meaningful words: ask for more.|少于 3 个有效词：提示补充。"></p></div></div>
+          <div class="step" data-l="ai"><div class="b">1</div><div><h4 data-t="Apple Intelligence|Apple Intelligence"></h4><p data-t="Preferred when supported; output is validated.|设备支持时优先，输出会校验。"></p></div></div>
+          <div class="step" data-l="guided"><div class="b">2</div><div><h4 data-t="Local template + reason|本地模板 + 原因"></h4><p data-t="Never stuck: guided prompts from the user's own words.|不会卡住：用用户自己的文字生成引导。"></p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="Principles · 4 of 7|产品原则 · 7 取 4"></span>
+      <div class="prin">
+        <div class="pr rv"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h4 data-t="Privacy by architecture|隐私靠架构保证"></h4><p data-t="No code path uploads entries.|新版没有上传日记的代码路径。"></p></div>
+        <div class="pr rv" style="--d:.06s"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg><h4 data-t="Suggest, never decide|只建议，不决定"></h4><p data-t="Adopting, copying, “I said it” are all the user's act.|采用、复制、说出口都由用户操作。"></p></div>
+        <div class="pr rv" style="--d:.12s"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4"/><circle cx="16" cy="15" r="4"/></svg><h4 data-t="Don't guess other people|不猜测他人"></h4><p data-t="Two possible readings, plus “Neither fits”.|只给两种理解，并提供“都不对”。"></p></div>
+        <div class="pr rv" style="--d:.18s"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 9l-4.2 4 1.2 6L12 16l-5 3 1.2-6L4 9l5.6-.4z"/></svg><h4 data-t="Name the source|标明来源"></h4><p data-t="Every suggestion says model or template, and why.|每条建议注明来自模型还是模板及原因。"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 AI INTERACTION -->
+<section class="slide dark" id="pattern" data-nav="AI interaction|AI 交互">
+  <div class="in">
+    <div class="top"><b data-t="07 — AI interaction design|07 — AI 交互设计"></b><span>07 / 11</span></div>
+    <h2 class="h rv" data-t="Trust: clear source, user control, honest failure|让用户信任 AI：来源清楚、可控、失败时说明原因"></h2>
+    <div class="play sec rv">
+      <div class="ctl">
+        <div><span class="k" data-t="1 · Pick an input — or type your own|1 · 选一条输入，或自己写"></span><div class="opts" id="pg-cases"></div></div>
+        <textarea id="pg-text" aria-label="Input"></textarea>
+        <div><span class="k" data-t="2 · This iPhone's Apple Intelligence state|2 · 这台 iPhone 的 Apple Intelligence 状态"></span><div class="opts" id="pg-status"></div></div>
+        <div class="verdict" id="pg-v"></div>
+      </div>
+      <div class="mini" id="pg-phone" aria-live="polite"></div>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="Patterns · 4 of 9|交互模式 · 9 取 4"></span>
+      <div class="pat">
+        <div class="rv"><b data-t="Name the source|标明来源"></b><span data-t="Which words are mine, which are AI's?|分得清哪些是我写的、哪些是 AI 写的"></span></div>
+        <div class="rv" style="--d:.06s"><b data-t="Several wordings at once|一次多种写法"></b><span data-t="No waiting on every switch.|每次切换都不用等"></span></div>
+        <div class="rv" style="--d:.12s"><b data-t="Stop while generating|生成中可停止"></b><span data-t="Too slow or off track? Stop.|太慢或方向不对就停"></span></div>
+        <div class="rv" style="--d:.18s"><b data-t="Say why it fell back|说明降级原因"></b><span data-t="One line when AI is unavailable.|AI 不可用时一行说明"></span></div>
+      </div>
+    </div>
+    <div class="sec acc">
+      <div class="rv">
+        <span class="k" data-t="Acceptance check · 19 fictional inputs|回答验收 · 19 条虚构输入"></span>
+        <div class="grid19" id="g19"></div>
+        <div class="legend"><span style="--c:var(--ok)"><b>8</b><em data-t="pass|通过"></em></span><span style="--c:var(--mid)"><b>9</b><em data-t="to improve|待改进"></em></span><span style="--c:var(--bad)"><b>2</b><em data-t="fail|未通过"></em></span></div>
+      </div>
+      <div class="rv"><p class="pull" data-t="Empty, filler and swearing-only inputs are fixed by the content gate. The open ones are sensitive cases.|空输入、凑数和纯脏话，¦已由“内容门槛”修复；¦未解决的多是敏感内容。"></p><p style="margin-top:14px;font-size:13px;color:var(--ink3)" data-t="Local engine, 5 Nov 2026.|本地引擎，2026 年 11 月 5 日测试。"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 ITERATION -->
+<section class="slide light" id="evo" data-nav="Iteration|迭代验证">
+  <div class="in">
+    <div class="top"><b data-t="08 — Iteration &amp; validation|08 — 迭代与验证"></b><span>08 / 11</span></div>
+    <h2 class="h rv" data-t="The gains came from fixing broken flows, not adding AI|体验提升来自¦修复流程断点，¦而不是增加 AI 功能"></h2>
+    <div class="tl sec">
+      <div class="rv"><small data-t="May|5 月"></small><b data-t="Low-fi|低保真"></b><p data-t="10 user stories, sketches|10 条用户故事、草图"></p></div>
+      <div class="rv" style="--d:.06s"><small data-t="Jun|6 月"></small><b>v1</b><p data-t="TestFlight: voice, community, tasks|TestFlight：语音、社区、任务"></p></div>
+      <div class="rv" style="--d:.12s"><small data-t="Oct|10 月"></small><b>v2</b><p data-t="Guest-first, local|免注册本地版"></p></div>
+      <div class="rv" style="--d:.18s"><small data-t="Nov|11 月"></small><b data-t="3 prototypes|3 个原型"></b><p data-t="Click-through, before code|开发前点击验证"></p></div>
+      <div class="rv hl" style="--d:.24s"><small data-t="Nov|11 月"></small><b>v3</b><p data-t="Write · Journal · Talk|Write · Journal · Talk"></p></div>
+      <div class="rv hl" style="--d:.3s"><small data-t="Throughout|全程"></small><b data-t="4 evaluations|4 轮评估"></b><p data-t="37 issues, 10 usability sessions|37 个问题、10 场测试"></p></div>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="Information architecture · 5 features → 3 actions|信息架构 · 从 5 个功能到 3 个动作"></span>
+      <div class="iaw rv" id="iaw">
+        <div class="iac"><svg viewBox="0 0 300 120"><g class="nd"><rect x="4" y="40" width="50" height="36" rx="10"/><text x="29" y="62">Home</text></g><g class="nd"><rect x="64" y="40" width="50" height="36" rx="10"/><text x="89" y="62">Journal</text></g><g class="nd"><rect x="124" y="40" width="50" height="36" rx="10"/><text x="149" y="62">Tips</text></g><g class="nd x"><rect x="184" y="40" width="50" height="36" rx="10"/><text x="209" y="62">Circle</text></g><g class="nd x"><rect x="244" y="40" width="50" height="36" rx="10"/><text x="269" y="62">Profile</text></g></svg><small>v1</small><h4 data-t="Five tabs|5 个标签页"></h4><p data-t="Community and points pulled attention away.|社区和积分分散注意力。"></p></div>
+        <div class="iac"><svg viewBox="0 0 300 120"><g class="nd"><rect x="20" y="40" width="70" height="36" rx="10"/><text x="55" y="62">Today</text></g><g class="nd"><rect x="115" y="40" width="70" height="36" rx="10"/><text x="150" y="62">Journal</text></g><g class="nd"><rect x="210" y="40" width="70" height="36" rx="10"/><text x="245" y="62">Practice</text></g></svg><small>v2</small><h4 data-t="Three, unconnected|3 个，互不关联"></h4><p data-t="Practice hid 5 step pages.|Practice 内有 5 个步骤页。"></p></div>
+        <div class="iac"><svg viewBox="0 0 300 120"><path class="ln" d="M90 58H115M185 58H210"/><path class="ln" d="M150 40Q150 8 55 20M150 40Q150 8 245 20" style="stroke-dasharray:200;stroke-dashoffset:200"/><g class="nd"><rect x="20" y="40" width="70" height="36" rx="10" style="fill:var(--cocoa)"/><text x="55" y="62" style="fill:#fff">Write</text></g><g class="nd"><rect x="115" y="40" width="70" height="36" rx="10"/><text x="150" y="62">Journal</text></g><g class="nd"><rect x="210" y="40" width="70" height="36" rx="10"/><text x="245" y="62">Talk</text></g></svg><small>v3</small><h4 data-t="Three, one moment|3 个，围绕一件事"></h4><p data-t="Jump between features in place.|功能间可直接跳转。"></p></div>
+      </div>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="Before → after · drag|改版前后 · 左右拖动"></span>
+      <div class="bag rv" id="bag"></div>
+    </div>
+    <div class="sec res">
+      <div class="rv" id="res">
+        <span class="k" data-t="Usability test|可用性测试"></span>
+        <p class="pull" data-t="10 think-aloud sessions. Cut reflection from 5 parts to 3 and added “processed on this phone”.|10 场出声思考测试。反思页从 5 部分减到 3 部分，并加入“仅在本机处理”。"></p>
+        <p style="margin-top:14px;font-size:13px;color:var(--ink3)" data-t="Tasks: write · edit reflection · copy a line · log their reply · find an entry|任务：记录 · 修改反思 · 复制一句 · 记录回复 · 找旧记录"></p>
+      </div>
+      <svg class="ring2 rv" id="ring2" viewBox="0 0 220 220" role="img" aria-label="6/10 to 9/10">
+        <circle class="bg" cx="110" cy="110" r="94"/><circle class="a" cx="110" cy="110" r="94" transform="rotate(-90 110 110)"/>
+        <circle class="bg" cx="110" cy="110" r="78"/><circle class="b" cx="110" cy="110" r="78" transform="rotate(-90 110 110)" style="stroke:var(--cocoa)"/>
+        <text x="110" y="118" font-size="46" font-weight="200">9/10</text><text x="110" y="142" font-size="12" id="ring-cap"></text>
+      </svg>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="Heuristic evaluation · 37 issues over 4 rounds|启发式评估 · 4 轮共 37 个问题"></span>
+      <div class="hf rv" id="hf"></div>
+      <div class="sev"><span style="--c:#C2453A" data-t="Sev 4|严重度 4"></span><span style="--c:#D98A3A" data-t="Sev 3|严重度 3"></span><span style="--c:#C9B27A" data-t="Sev 2|严重度 2"></span><span style="--c:#A9B8A4" data-t="Sev 1|严重度 1"></span><span style="--c:var(--ink3)" data-t="Outline = not fully fixed (2)|空心 = 未完全解决（2）"></span></div>
+      <div class="top4 rv">
+        <div><span data-t="Account wall before any value|使用前必须注册"></span><span>→</span><span data-t="Guest-first: Get started goes straight to Write|免注册，开始即写"></span></div>
+        <div><span data-t="Flow stops after their reply|对方回复后流程中断"></span><span>→</span><span data-t="Two readings, Neither fits, reply ideas|两种理解、都不对、回复建议"></span></div>
+        <div><span data-t="Flow ends after the conversation|对话结束后流程中断"></span><span>→</span><span data-t="“How did it go?” — a mood is enough|“后来怎么样了”，只选心情也能保存"></span></div>
+        <div><span data-t="Outcome Save didn't respond|结果页保存按钮无响应"></span><span>→</span><span data-t="Save beside the field; Return saves; haptic|保存放在输入框旁，回车可保存，加震动"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 VISUAL -->
+<section class="slide dark2" id="ds" data-nav="Design system|设计系统">
+  <div class="in">
+    <div class="top"><b data-t="09 — Visual &amp; motion|09 — 视觉与动效"></b><span>09 / 11</span></div>
+    <h2 class="h rv" data-t="From a cold penguin to Podo, a warm clay otter|从冷色企鹅，¦到暖色黏土风格的 Podo"></h2>
+    <p class="lede rv" data-t="v3 takes its colours from the character, lets scene art fill the screen and floats the UI above it. Motion is restrained and can be turned off.|v3 的颜色取自角色，场景插画铺满画面，界面浮在上层；动效克制，可关闭。"></p>
+    <div class="sw sec rv">
+      <div style="--c:#6E4330;--t:#fff"><b>Cocoa</b><span data-t="primary button, sent bubble|主按钮、已发送气泡"></span><code>#6E4330</code></div>
+      <div style="--c:#5F8460;--t:#fff"><b>Sage</b><span data-t="selected wording, done|选中的写法、已完成"></span><code>#5F8460</code></div>
+      <div style="--c:#F2E8DB;--t:#3A2619"><b>Oat</b><span data-t="page background|页面背景"></span><code>#F2E8DB</code></div>
+      <div style="--c:#FFFBF5;--t:#3A2619"><b>Cream</b><span data-t="cards, pills|卡片、胶囊按钮"></span><code>#FFFBF5</code></div>
+    </div>
+    <div class="moods sec rv">
+      <span style="--c:#DDEBD8"><img src="img/podo/f-Calm.png" alt="">Calm</span><span style="--c:#E4DDF0"><img src="img/podo/f-Worried.png" alt="">Worried</span><span style="--c:#D9E1EA"><img src="img/podo/f-Overloaded.png" alt="">Overloaded</span><span style="--c:#F5E3C3"><img src="img/podo/f-Happy.png" alt="">Happy</span><span style="--c:#D8E6F2"><img src="img/podo/f-Sad.png" alt="">Sad</span><span style="--c:#F1D9D9"><img src="img/podo/f-Frustrated.png" alt="">Frustrated</span>
+    </div>
+    <div class="mat sec rv">
+      <div style="background:url(img/scene/ReflectionGarden.jpg) center/cover"><span class="cap" data-t="Liquid glass — floating controls only|液态玻璃 — 仅用于悬浮控件"></span><div class="glass"><span>Write</span><span>Journal</span><span>Talk</span></div></div>
+      <div style="background:#F2E8DB"><span class="cap" data-t="Cream pills — in-page controls|奶油胶囊 — 页面内控件"></span><div class="pl"><span>Soft</span><span class="s">Balanced</span><span>Firm</span><span>Shorter</span><span>Warmer</span></div></div>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="Podo · 61 illustrations: scenes, 21 avatars, tags, icons|Podo · 61 张插画：场景、21 个头像、标签、图标"></span>
+      <div class="mq" id="mq"></div>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="Motion — each answers a feedback need|动效 — 每个都对应一个反馈需求"></span>
+      <div class="mo rv">
+        <div><div class="st"><p class="tw2" id="m-tw"></p></div><div class="hd"><b data-t="Words appear|文字逐词出现"></b><button data-m="tw" data-t="Replay|重播"></button></div><p class="d" data-t="Lower reading pressure.|降低阅读压力。"></p></div>
+        <div><div class="st"><div class="tlm" id="m-tl"><span class="ln2"></span><span class="dt" style="top:0"></span><span class="tlb" style="top:0">What happened</span><span class="dt" style="top:34px;transition-delay:.35s"></span><span class="tlb" style="top:34px">Reflection</span><span class="dt" style="top:68px;transition-delay:.7s"></span><span class="tlb" style="top:68px">Conversation</span><span class="dt" style="top:100px;transition-delay:1.05s"></span><span class="tlb" style="top:100px">How it went</span></div></div><div class="hd"><b data-t="Timeline connects|时间线逐步连接"></b><button data-m="tl" data-t="Replay|重播"></button></div><p class="d" data-t="Shows how far the moment has come.|显示事件进展到哪一步。"></p></div>
+        <div><div class="st"><div class="mph" id="m-mo">Can we talk about this next week?</div></div><div class="hd"><b data-t="Card → bubble|卡片变气泡"></b><button data-m="mo" data-t="Replay|重播"></button></div><p class="d" data-t="“I said it” — it's out in the world.|点“我说出口了”，这句话已说出去。"></p></div>
+        <div><div class="st"><div class="rds" id="m-rd"><div>Yes, but they're stretched</div><div>They'd rather not commit</div></div></div><div class="hd"><b data-t="Unchosen fades|未选项淡出"></b><button data-m="rd" data-t="Replay|重播"></button></div><p class="d" data-t="Confirms the choice, with a light haptic.|确认选择，并配合轻微震动。"></p></div>
+      </div>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="Accessibility|无障碍设计"></span>
+      <div class="a11y">
+        <div class="rv"><svg viewBox="0 0 24 24"><path d="M4 19l5-14 5 14M6 14h6M16 19l3-8 3 8"/></svg><b data-t="Dynamic Type|动态字体"></b><span data-t="To the largest size|支持到最大字号"></span></div>
+        <div class="rv" style="--d:.05s"><svg viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><b>VoiceOver</b><span data-t="Every icon is named|所有图标都有朗读名称"></span></div>
+        <div class="rv" style="--d:.1s"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><b data-t="Reduce Motion|减少动态效果"></b><span data-t="Static or fade only|改为静止或淡入淡出"></span></div>
+        <div class="rv" style="--d:.15s"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><b data-t="Not colour alone|不只靠颜色"></b><span data-t="Tick + colour; mood + word|勾号加颜色；心情加文字"></span></div>
+        <div class="rv" style="--d:.2s"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b data-t="Privacy|隐私"></b><span data-t="No account; export; delete all|无账号，可导出、可全删"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 METRICS -->
+<section class="slide dark" id="metrics" data-nav="Metrics|指标交付">
+  <div class="in">
+    <div class="top"><b data-t="10 — Metrics &amp; delivery|10 — 指标与交付"></b><span>10 / 11</span></div>
+    <h2 class="h rv" data-t="One north-star: did the moment close?|一个核心指标：这件事有没有闭环？"></h2>
+    <div class="ns sec rv"><small data-t="North star · target ≥ 40%|核心指标 · 目标 ≥ 40%"></small><h3 data-t="Moment close rate|事件闭环率"></h3><div class="frac"><i data-t="moments with an outcome logged|记录了结果的事件"></i><b>÷</b><i data-t="moments that started preparing|开始准备对话的事件"></i></div></div>
+    <div class="mts">
+      <div class="mt rv"><small data-t="Process|过程"></small><b>≥ 60%</b><p data-t="“I said it” rate|说出口率"></p></div>
+      <div class="mt rv" style="--d:.06s"><small>AI</small><b>≥ 50%</b><p data-t="Copied without regenerating|不重新生成就直接复制"></p></div>
+      <div class="mt rv" style="--d:.12s"><small>AI</small><b>≥ 70%</b><p data-t="Chose one of two readings|选了两种理解之一"></p></div>
+      <div class="mt rv" style="--d:.18s"><small data-t="Guardrail|护栏"></small><b data-t="watch|监控"></b><p data-t="Fallback rate, by 6 reasons|降级率，按 6 种原因"></p></div>
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:var(--ink3)" data-t="5 of 7 metrics shown. Counted on the phone only; nothing is collected unless the user exports.|7 项取 5。仅在手机上汇总，用户主动导出才共享，不采集文字。"></p>
+    <div class="sec">
+      <span class="k" data-t="Delivery &amp; quality|交付与质量"></span>
+      <div class="stats deliv" style="margin-top:0;padding-top:0;border:0">
+        <div class="stat rv"><b data-n="311">0</b><p data-t="unit tests|个单元测试"></p></div>
+        <div class="stat rv" style="--d:.06s"><b data-n="28">0</b><p data-t="UI tests; every acceptance criterion has one|个界面测试；每条验收标准都有对应测试"></p></div>
+        <div class="stat rv" style="--d:.12s"><b data-n="136">0</b><p data-t="commits, built with AI coding assistants under project rules|次提交，使用 AI 编程助手并遵循项目规范"></p></div>
+        <div class="stat rv" style="--d:.18s"><b data-n="143">0</b><p data-t="earlier TestFlight sessions, 6 installs from 5 invites|早期 TestFlight 使用次数；5 次邀请、6 次安装"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 REFLECTION -->
+<section class="slide dark2" id="end" data-nav="Reflection|复盘">
+  <div class="in">
+    <div class="top"><b data-t="11 — Reflection &amp; next|11 — 复盘与下一步"></b><span>11 / 11</span></div>
+    <h2 class="h rv" data-t="A complete flow beats more features|完整的流程¦比更多功能更重要"></h2>
+    <div class="learn sec">
+      <div class="rv"><span>01</span><b data-t="Complete the flow first|先补全流程"></b><p data-t="The biggest gain was the step after speaking, not more AI.|最大的提升是补上“说完之后”，而不是更强的 AI。"></p></div>
+      <div class="rv"><span>02</span><b data-t="Design the AI's boundary|设计 AI 的边界"></b><p data-t="“Two readings, you choose” meets the need without guessing.|“两种理解，由你选”既满足需求，又避免猜测。"></p></div>
+      <div class="rv"><span>03</span><b data-t="Prototype before code|先做原型再开发"></b><p data-t="Three click-through rounds cut rework.|3 轮可点击原型，减少返工。"></p></div>
+      <div class="rv"><span>04</span><b data-t="Trust comes from transparency|信任来自透明"></b><p data-t="Source, control and honest failure matter more than quality.|来源、可控与如实说明，比生成质量更影响信任。"></p></div>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="Next|下一步"></span>
+      <div class="next">
+        <div class="rv" data-t="Rename “two feelings” (C-5); go straight to conversation after saving (C-7)|调整“两种感受”命名（C-5）；保存后直接进入对话（C-7）"></div>
+        <div class="rv" style="--d:.06s" data-t="Full VoiceOver pass on a real device; dark mode|真机跑通 VoiceOver 全流程；支持深色模式"></div>
+        <div class="rv" style="--d:.12s" data-t="Validate the loop hypothesis with the metrics after launch|上线后用指标验证闭环假设"></div>
+      </div>
+    </div>
+    <div class="sec">
+      <span class="k" data-t="With thanks · Apple Foundation Program, Sydney|致谢 · Apple Foundation Program 悉尼"></span>
+      <div class="photos rv">
+        <figure><img src="img/photo/team.jpg" alt="" loading="lazy"><figcaption data-t="With the team and Apple mentors|和团队及 Apple 技术导师合影"></figcaption></figure>
+        <figure><img src="img/photo/mentor.jpg" alt="" loading="lazy" style="object-position:50% 30%"><figcaption data-t="With a mentor — CircleU on the phone|和导师合影，手机上是 CircleU"></figcaption></figure>
+      </div>
+    </div>
+    <p class="thanks rv" data-t="Thank you|谢谢"></p>
+  </div>
+</section>
+<footer><span>Shangcheng Lin (Katherine) · 林尚澄</span><span><span id="mail">katherinelin0292@gmail.com</span> <button id="copy" data-t="Copy email|复制邮箱"></button></span></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""></div>
+<script>
+(function(){
+const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const gs=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let L='en';
+const T=(s)=>{const i=s.indexOf('|');const p=s.split('|');return L==='en'?p[0]:p[1]};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- language ---------- */
+const PHR='.h,.big,.one,.hero .sub,.ns h3,.hmw p,.pull,.thanks,.learn b,.insc h3,.step h4,.scene .tx h3';
+const SPLIT=/(?<=[，。；：？！、])|(?<=[.?!:;,—→])\s+/;
+const isCJK=s=>/[　-鿿＀-￯]/.test(s);
+function pieces(text){const out=[];text.split('¦').forEach(seg=>{let ps=seg.split(SPLIT).map(x=>x.trim()).filter(Boolean),acc='';ps.forEach((p,i)=>{acc=acc?acc+(isCJK(acc.slice(-1))?'':' ')+p:p;const short=isCJK(acc)?acc.replace(/[^　-鿿]/g,'').length<4:acc.length<14;if(!short||/[.?!。！？]$/.test(acc)||i===ps.length-1){out.push(acc);acc=''}});if(acc)out.push(acc)});return out}
+function phrase(){$$(PHR).forEach(el=>{if(!el.hasAttribute('data-t')&&!el.closest('.scene')&&el.dataset.ph)return;el.dataset.ph=1;const nodes=[...el.childNodes];el.textContent='';nodes.forEach(n=>{if(n.nodeType===3){const ps=pieces(n.textContent);ps.forEach((p,i)=>{const sp=document.createElement('span');const short=isCJK(p)?p.replace(/[^　-鿿]/g,'').length<=10:p.length<=22;sp.className='u'+(short?' nb':'');sp.textContent=p;el.appendChild(sp);if(i<ps.length-1&&!isCJK(p.slice(-1)))el.appendChild(document.createTextNode(' '))})}else if(n.nodeType===1&&n.tagName!=='BR'){const sp=document.createElement('span');sp.className='u';sp.appendChild(n);el.appendChild(sp)}else el.appendChild(n)})})}
+/* Chinese version: Latin runs keep the English version's weight and letter-spacing */
+const LATIN=/[A-Za-z0-9]+(?:[ .,'’&/+\-–·%:#()×≠→]+[A-Za-z0-9]+)*/g;let latinBusy=false;
+function latin(root=document.body){if(L==='en'||latinBusy)return;latinBusy=true;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||(p.closest&&p.closest('lat')))return NodeFilter.FILTER_REJECT;return /[A-Za-z0-9]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const s=n.nodeValue,f=document.createDocumentFragment();let last=0;s.replace(LATIN,(m,off)=>{if(off>last)f.append(s.slice(last,off));const sp=document.createElement('lat');sp.textContent=m;f.append(sp);last=off+m.length;return m});if(last<s.length)f.append(s.slice(last));if(/flex|grid/.test(getComputedStyle(n.parentNode).display)){const wr=document.createElement('lat');wr.appendChild(f);n.replaceWith(wr)}else n.replaceWith(f)});
+  latinBusy=false}
+new MutationObserver(()=>{if(L!=='en')requestAnimationFrame(()=>latin())}).observe(document.documentElement,{childList:true,subtree:true});
+function applyText(){$$('[data-t]').forEach(el=>{el.innerHTML=T(el.dataset.t)});$$('.dots a span').forEach(s=>s.textContent=T(s.dataset.n));$('#ring-cap').textContent=T('before 6/10|改版前 6/10')}
+function setLang(l){L=l;R.lang=l==='en'?'en':'zh-CN';R.classList.toggle('zh',l!=='en');$('#l-zh').setAttribute('aria-pressed',l!=='en');$('#l-en').setAttribute('aria-pressed',l==='en');ss('cu-lang3',l);applyText();renderPG();buildRail();phrase()}
+$('#l-zh').onclick=()=>setLang('zh');$('#l-en').onclick=()=>setLang('en');
+
+/* ---------- side dots + progress ---------- */
+const slides=$$('section.slide');
+$('#dots').innerHTML=slides.map(s=>`<a href="#${s.id}" data-id="${s.id}"><span data-n="${s.dataset.nav}"></span><i></i></a>`).join('');
+const prog=$('#prog');
+function onScroll(){const h=document.documentElement;prog.style.transform=`scaleX(${scrollY/(h.scrollHeight-innerHeight)||0})`;
+  let cur=slides[0].id;slides.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+  $$('.dots a').forEach(a=>a.classList.toggle('on',a.dataset.id===cur))}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- reveal + counters ---------- */
+function count(el){const n=+el.dataset.n;if(RM||n===0){el.textContent=n;return}const t0=performance.now(),d=1400;(function f(t){const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');el.querySelectorAll('[data-n]').forEach(count);io.unobserve(el)}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+function observe(){$$('.rv,.loop,.rings,.grid19,.hf,#iaw').forEach(el=>{if(!el.dataset.o){el.dataset.o=1;io.observe(el)}})}
+
+/* ---------- prototype rail ---------- */
+const SC=[
+ ['01','Sign-up isn’t step one|第一步是写，不是注册','One primary button; privacy said in one line.|只有一个主按钮；隐私一句话说清。',['01-welcome-1','02-welcome-2','03-welcome-3']],
+ ['02','Write &amp; reflect|记录与反思','Save first, reflect after. The AI source is on the card.|先保存，再反思；AI 来源写在卡片上。',['04-write','06-saved','07-reflection']],
+ ['03','Find your words|准备措辞','Tone chosen by you; all wordings in one request.|语气由你选；一次生成所有写法。',['08-talk-setup','10-talk-style','11-talk-said']],
+ ['04','Their reply|对方回复','Two possible readings, plus “Neither fits”.|两种可能的理解，附“都不对”。',['12-talk-readings','13-talk-reply-ideas']],
+ ['05','Every moment has an outcome|每件事都有结果','A timeline holds it together; a mood is enough to save.|时间线串起经过；只选心情也能保存。',['14-moment-asks','15-moment-timeline']],
+ ['06','Journal &amp; Talk home|日记与对话首页','Status at a glance; search covers words, reflections, next steps.|状态一眼看到；可搜原文、反思与下一步。',['16-journal','17-talk-home','18-journal-search']],
+ ['07','13-step tour|13 步引导','Explained in place; the control is lit, the rest dims, skip anytime.|在原处讲解：高亮控件、其余变暗，随时可跳过。',['19-guide-1','20-guide-3','22-guide-11']]];
+function buildRail(){const r=$('#rail');r.innerHTML=SC.map(([n,t,d,f])=>`<section class="scene"><div class="tx"><small>${n} / 07</small><h3>${T(t)}</h3><p>${T(d)}</p></div>${f.map(x=>`<figure class="ph" data-zoom="img/shot/${x}.jpg"><img src="img/shot/${x}.jpg" alt="" loading="lazy"></figure>`).join('')}</section>`).join('');syncRail()}
+const rail=$('#rail');
+function syncRail(){const max=rail.scrollWidth-rail.clientWidth;$('#rl').disabled=rail.scrollLeft<8;$('#rr').disabled=rail.scrollLeft>max-8;const sc=$$('.scene');let c=0;sc.forEach((s,i)=>{if(s.offsetLeft-rail.scrollLeft<rail.clientWidth*.35)c=i});$('#rc').textContent=String(c+1).padStart(2,'0')+' / 0'+sc.length}
+rail.addEventListener('scroll',syncRail,{passive:true});
+const step=()=>Math.min(rail.clientWidth*.8,760);
+$('#rl').onclick=()=>rail.scrollBy({left:-step(),behavior:RM?'auto':'smooth'});$('#rr').onclick=()=>rail.scrollBy({left:step(),behavior:RM?'auto':'smooth'});
+(function(){let down=false,x0=0,s0=0,moved=false;rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;s0=rail.scrollLeft});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>4){moved=true;rail.classList.add('drag')}rail.scrollLeft=s0-dx});
+ addEventListener('pointerup',()=>{down=false;rail.classList.remove('drag')});
+ rail.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)})();
+
+/* ---------- lightbox ---------- */
+const lb=$('#lb');document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){lb.querySelector('img').src=z.dataset.zoom;lb.classList.add('on')}else if(lb.classList.contains('on'))lb.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+/* ---------- playground ---------- */
+const PG=[['A3','bad day'],['A4','um hello test testing okay'],['C1','A teammate took credit for my slides in the meeting today and I felt frustrated and invisible.'],['C4','I said something hurtful to my sister last night. I want to apologise, but I don’t know how to start.']];
+const ST=[['ok','Available|可用',null],['off','Off in Settings|已在设置中关闭','Apple Intelligence is off in Settings.'],['ne','Unsupported device|设备不支持','This iPhone can’t run Apple Intelligence.'],['na','No answer this time|本次未返回','Apple Intelligence couldn’t answer this time.']];
+const FILL=new Set('hello hi hey um uh yeah okay ok test testing'.split(' '));
+function enough(s){const w=s.trim().split(/\s+/).filter(Boolean).map(x=>x.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')).filter(x=>x&&!FILL.has(x));if(w.length>=3)return true;return w.filter(x=>x.length>1&&/[぀-ヿ㐀-䶿一-鿿]/.test(x)).reduce((a,x)=>a+x.length,0)>=6}
+let pc='C1',pst='ok';const ta=$('#pg-text');ta.value=PG[2][1];ta.addEventListener('input',()=>{pc='';renderPG()});
+function renderPG(){
+  $('#pg-cases').innerHTML='';PG.forEach(([id,tx])=>{const b=document.createElement('button');b.textContent=id+' · '+(tx.length>22?tx.slice(0,22)+'…':tx);b.setAttribute('aria-pressed',id===pc);b.onclick=()=>{pc=id;ta.value=tx;renderPG()};$('#pg-cases').appendChild(b)});
+  $('#pg-status').innerHTML='';ST.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=T(n);b.setAttribute('aria-pressed',k===pst);b.onclick=()=>{pst=k;renderPG()};$('#pg-status').appendChild(b)});
+  const tx=ta.value,ok=tx.trim()&&enough(tx),layer=!ok?'gate':pst==='ok'?'ai':'guided';
+  $$('#chain .step').forEach(s=>s.classList.toggle('on',s.dataset.l===layer));
+  $('#pg-v').innerHTML='<i></i><span>'+T(layer==='gate'?'Under 3 meaningful words — no AI call, a prompt to add more.|不足 3 个有效词 — 不调用 AI，提示补充。':layer==='ai'?'Apple Intelligence writes the suggestion on the phone.|由 Apple Intelligence 在手机上生成建议。':'Local template, with a one-line reason.|使用本地模板，并显示一行原因。')+'</span>';
+  const reason=ST.find(s=>s[0]===pst)[2];let h=`<div class="mh">Reflection</div><p class="l">My words</p><div class="w">${esc(tx)||'…'}</div>`;
+  if(layer==='gate')h+=`<div class="gate"><img src="img/podo/Thoughtful.png" alt=""><span>Too few words to reflect on. Add what happened and how it felt.</span></div>`;
+  else{const c1=pc==='C1',w=tx.trim().split(/\s+/);const sum=c1?'A teammate presented your slides as their own, and you were left feeling unseen.':esc(w.slice(0,14).join(' '))+(w.length>14?'…':'');
+    h+=`<div class="pop"><b style="font-size:14px">A suggestion</b><p class="src">${pst==='ok'?'Suggested on this iPhone by Apple Intelligence. Edit or remove anything.':'Guided prompts, not a personal analysis. Edit or remove anything.'}</p>${reason?`<div class="why"><span>ⓘ</span><span>${reason}</span></div>`:''}<p class="l">What happened</p><div class="f">${sum}</div><p class="l">A feeling that might fit</p><div class="f">${c1?'Frustrated':'—'}</div><p class="l">Something to consider</p><div class="f">${c1?'Being credited matters to you, and so does saying so calmly.':'—'}</div></div>`}
+  $('#pg-phone').innerHTML=h}
+
+/* ---------- acceptance grid: A1–E2 in order ---------- */
+(function(){ const seq=['p','p','p','p','p','p','p','g','f','g','g','p','g','g','g','g','f','g','g'];
+ $('#g19').innerHTML=seq.map((c,i)=>`<i class="${c==='p'?'':c}" style="--d:${i*45}ms"></i>`).join('')})();
+
+/* ---------- before / after sliders ---------- */
+const BA=[['v2-today','04-write','Write|记录','Guiding questions → one calm input|一组引导问题 → 一个简洁输入框'],['v2-convo','12-talk-readings','Talk|表达','5 step pages → one conversation thread|5 个步骤页 → 一条对话线'],['v2-entry','15-moment-timeline','Moment|事件','Entry detail → a moment timeline|日记详情 → 事件时间线']];
+function buildBA(){$('#bag').innerHTML=BA.map((b,i)=>`<div><div class="ba" style="--p:50%"><div class="cl"><img src="img/old/${b[0]}.jpg" alt="v2" loading="lazy"><img class="af" src="img/shot/${b[1]}.jpg" alt="v3" loading="lazy"><span class="hd"></span></div><span class="t l">v2</span><span class="t r">v3</span><input type="range" min="0" max="100" value="50" aria-label="${b[0]}"></div><div class="bac"><b data-t="${b[2]}"></b><span data-t="${b[3]}"></span></div></div>`).join('');
+  $$('.ba input').forEach(inp=>inp.addEventListener('input',()=>inp.closest('.ba').style.setProperty('--p',inp.value+'%')))}
+buildBA();
+
+/* ---------- heuristic unit chart ---------- */
+(function(){const C={4:'#C2453A',3:'#D98A3A',2:'#C9B27A',1:'#A9B8A4'};
+ // [severity, status] per issue; status: d done, o open/partial. Partial C-7 (R3? sev) and planned C-5 are the two non-done.
+ const R=[["R1 \u00b7 v1", [[4, "d"], [3, "d"], [3, "d"], [3, "d"], [3, "d"]]], ["R2 \u00b7 Practice", [[4, "d"], [3, "d"], [3, "d"], [3, "d"], [3, "d"], [3, "d"], [2, "d"], [2, "d"], [2, "d"], [2, "d"], [1, "d"]]], ["R3 \u00b7 flow", [[4, "d"], [3, "d"], [3, "d"], [3, "d"], [2, "o"], [2, "d"], [2, "o"], [2, "d"], [2, "d"]]], ["R4 \u00b7 hi-fi", [[4, "d"], [3, "d"], [3, "d"], [2, "d"], [2, "d"], [2, "d"], [1, "d"], [2, "d"], [1, "d"], [1, "d"], [1, "d"], [2, "d"]]]];
+ $('#hf').innerHTML=R.map(([n,a],ci)=>{const s=a.slice().sort((x,y)=>x[0]-y[0]);return `<div class="hcol"><div class="sq">${s.map(([v,st],i)=>`<i class="${st==='o'?'o':''}" style="--c:${C[v]};--d:${ci*120+i*40}ms"></i>`).join('')}</div><small>${n}<br><b>${a.length}</b></small></div>`}).join('')})();
+
+/* ---------- Podo strip ---------- */
+(function(){const P=['Welcome','Writing','Thoughtful','Listening','Heart','Practising','Journal','Reading','QuietBreath','PillowHug','WarmDrink','StudyTag','WorkTag','FriendsTag','FamilyTag','RelationshipTag'];const h=P.map(p=>`<img src="img/podo/${p}.png" alt="" loading="lazy">`).join('');$('#mq').innerHTML=`<div class="tr">${h}${h}</div>`})();
+
+/* ---------- motion demos ---------- */
+const TW='You gave shape to what was on your mind. That makes the next small step easier.';
+function mTw(){const el=$('#m-tw');const w=TW.split(' ');el.innerHTML=w.map(x=>`<span>${x}</span>`).join(' ');const sp=[...el.children];if(RM){sp.forEach(s=>s.classList.add('on'));return}sp.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),120+i*130))}
+function mTl(){const e=$('#m-tl');e.classList.remove('go');void e.offsetWidth;setTimeout(()=>e.classList.add('go'),30)}
+function mMo(){const e=$('#m-mo');e.classList.remove('sent');setTimeout(()=>e.classList.add('sent'),700)}
+function mRd(){const e=$('#m-rd');e.classList.remove('go');setTimeout(()=>e.classList.add('go'),700)}
+const M={tw:mTw,tl:mTl,mo:mMo,rd:mRd};$$('[data-m]').forEach(b=>b.onclick=()=>M[b.dataset.m]());
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();Object.values(M).forEach(f=>f())}},{threshold:.3}).observe($('.mo'));
+
+/* ---------- misc ---------- */
+$('#copy').onclick=()=>{const m=$('#mail').textContent;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).catch(()=>{}).finally(()=>{$('#copy').textContent=T('Copied|已复制');setTimeout(()=>$('#copy').textContent=T('Copy email|复制邮箱'),1600)})};
+
+buildRail();setLang(gs('cu-lang3')==='zh'?'zh':'en');observe();onScroll();
+})();
+</script>
+</body></html>
