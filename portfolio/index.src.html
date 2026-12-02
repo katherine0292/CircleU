@@ -585,6 +585,29 @@ html.zh .lede,html.zh .hmw p,html.zh .stat p,html.zh .pull,html.zh .one,html.zh 
 html.zh lat{font-weight:var(--fw,inherit);letter-spacing:var(--ls,inherit)}
 @media(min-width:821px){.eyebrow{white-space:nowrap}}
 .eyebrow{display:block}
+
+/* ===================== desktop layout: wider canvas, balanced columns, no seams ===================== */
+@media(min-width:900px){
+  :root{--max:1180px;--pad:56px;--bg2:#150E0A}
+  .slide{padding:84px var(--pad) 64px}
+  .hero{padding-top:104px}
+  .top{margin-bottom:32px}
+  .g2.w{grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .g2{gap:56px}
+  .chain{max-width:none}
+  .step{grid-template-columns:64px 1fr;gap:22px;padding-bottom:36px}
+  .step .b{width:64px;height:64px;font-size:22px}
+  .step::before{left:31px;top:64px}
+  .step h4{font-size:20px;padding-top:8px}
+  .step p{font-size:15px}
+  .vs .r{padding:18px 24px;font-size:15px}
+  .k{margin-bottom:20px}
+}
+/* one continuous dark ground: neighbouring chapters share the same base colour, glows fade out inside each chapter */
+.slide.dark,.slide.dark2{background:var(--bg)}
+.slide.dark::before,.slide.dark2::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 40% at 88% 0%,rgba(127,168,128,.09),transparent 72%)}
+.slide.dark2::before{background:radial-gradient(50% 40% at 8% 0%,rgba(235,184,121,.06),transparent 72%)}
+.slide>.in{z-index:1}
 </style>
 </head><body>
 <span class="prog" id="prog"></span>
