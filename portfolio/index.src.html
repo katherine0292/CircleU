@@ -631,6 +631,26 @@ html.zh lat{font-weight:var(--fw,inherit);letter-spacing:var(--ls,inherit)}
   .scene .tx{width:300px}
   .hero-copy-w{max-width:none}
 }
+
+/* phone: compact mood chips, shorter material cards, solid top bar */
+@media(max-width:820px){
+  .bar{background:linear-gradient(rgba(21,14,10,.92),rgba(21,14,10,.78));backdrop-filter:blur(10px);padding:10px var(--pad);border-bottom:1px solid var(--line)}
+  .bar .w{mix-blend-mode:normal}
+  .moods{gap:8px}
+  .moods span{gap:6px;padding:4px 12px 4px 5px;font-size:13px}
+  .moods img{width:30px;height:30px}
+  .mat{gap:10px}
+  .mat>div{min-height:190px;padding:14px;border-radius:20px}
+  .mat .cap{top:12px;left:12px;font-size:11px;padding:4px 10px}
+  .mat .glass span{padding:8px 14px;font-size:13px}
+  .mat .pl{gap:6px;margin:34px auto 0;justify-content:center}
+  .mat .pl span{padding:8px 14px;font-size:13px}
+  .sw{grid-template-columns:repeat(2,1fr);gap:8px}
+  .sw div{height:74px;min-height:0;padding:10px 12px;border-radius:12px}
+  .mat>div:nth-child(2){min-height:150px}
+  .mat>div:nth-child(2) .pl{margin:30px auto 0}
+  .sw b{font-size:14px}.sw span{display:none}
+}
 </style>
 </head><body>
 <span class="prog" id="prog"></span>
